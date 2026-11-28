@@ -45,6 +45,7 @@ public static class InstaladorHerramientas
         inventario.herramientas.Add(new Herramienta("Pico", TipoHerramienta.Pico, Resources.Load<Sprite>("Herramientas/pico")));
         inventario.herramientas.Add(new Herramienta("Hacha", TipoHerramienta.Hacha, Resources.Load<Sprite>("Herramientas/hacha")));
         inventario.herramientas.Add(new Herramienta("Semillas de zanahoria", TipoHerramienta.Semillas, Resources.Load<Sprite>("Herramientas/semillas")));
+        inventario.herramientas.Add(new Herramienta("Caña de pescar", TipoHerramienta.Cana, Resources.Load<Sprite>("Herramientas/cana")));
 
         // 2. El script que usa las herramientas
         UsarHerramienta usar = jugador.AddComponent<UsarHerramienta>();

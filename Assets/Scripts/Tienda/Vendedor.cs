@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 // El vendedor de la tienda. Si te acercas y pulsas E te habla,
-// y si vuelves a pulsar E te compra las zanahorias, la piedra y los minerales de la mochila.
+// y si vuelves a pulsar E te compra las zanahorias, la piedra, los minerales y los peces de la mochila.
 // DefaultExecutionOrder(10): su Update va después del menú de pausa, así la pausa todavía
 // ve la conversación abierta en el mismo frame en que se pulsa Esc para cerrarla.
 [DefaultExecutionOrder(10)]
@@ -14,8 +14,8 @@ public class Vendedor : MonoBehaviour
 
     public string nombre = "Tomás";
     // Lo que compra y cuántas monedas da por cada uno (misma posición en los dos arrays)
-    private string[] productos = { "Zanahoria", "Piedra", "Cobre", "Hierro", "Oro" };
-    private int[] precios = { 5, 1, 5, 10, 25 };
+    private string[] productos = { "Zanahoria", "Piedra", "Cobre", "Hierro", "Oro", "Pez" };
+    private int[] precios = { 5, 1, 5, 10, 25, 15 };
 
     private bool jugadorCerca = false;
     private bool hablando = false;
@@ -63,7 +63,7 @@ public class Vendedor : MonoBehaviour
         int valorMochila = 0;
         for (int i = 0; i < productos.Length; i++)
         {
-            listaPrecios += productos[i] + " " + precios[i] + "     ";
+            listaPrecios += productos[i] + " " + precios[i] + "   ";
             valorMochila += Inventario.instancia.Contar(productos[i]) * precios[i];
         }
 
@@ -90,7 +90,7 @@ public class Vendedor : MonoBehaviour
 
         if (vendidos == 0)
         {
-            textoDialogo.text = "No llevas nada que me interese...\n¡Vuelve con zanahorias o con minerales de la mina!\n\nEsc: salir";
+            textoDialogo.text = "No llevas nada que me interese...\n¡Vuelve con zanahorias, peces o minerales!\n\nEsc: salir";
             return;
         }
 

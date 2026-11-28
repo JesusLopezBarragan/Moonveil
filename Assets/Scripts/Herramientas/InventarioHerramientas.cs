@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Guarda las herramientas del jugador y cuál tiene seleccionada.
-// Se cambia con las teclas 1-5 o con la rueda del ratón.
+// Se cambia con las teclas 1-6 o con la rueda del ratón.
 public class InventarioHerramientas : MonoBehaviour
 {
     public List<Herramienta> herramientas = new List<Herramienta>();
@@ -12,6 +12,8 @@ public class InventarioHerramientas : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return; // el juego está en pausa: no se hace nada
+
+        if (ZonaPesca.pescando) return; // mientras se pesca no se puede cambiar de herramienta
 
         // 1. Teclas numéricas: cada número elige una casilla de la barra
         Keyboard teclado = Keyboard.current;
@@ -22,6 +24,7 @@ public class InventarioHerramientas : MonoBehaviour
             if (teclado.digit3Key.wasPressedThisFrame) Seleccionar(2);
             if (teclado.digit4Key.wasPressedThisFrame) Seleccionar(3);
             if (teclado.digit5Key.wasPressedThisFrame) Seleccionar(4);
+            if (teclado.digit6Key.wasPressedThisFrame) Seleccionar(5);
         }
 
         // 2. Rueda del ratón: hacia abajo pasa a la siguiente, hacia arriba a la anterior

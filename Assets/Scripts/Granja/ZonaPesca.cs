@@ -5,7 +5,7 @@ using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
 // Sistema de pesca. Se añade al objeto "Agua" (el Tilemap del lago).
-//  1. El jugador se pone junto al agua mirando hacia ella -> sale el aviso "E: pescar".
+//  1. El jugador, con la caña en la mano, mira hacia el agua -> sale el aviso "E: pescar".
 //  2. Pulsa E -> lanza la caña y espera un tiempo al azar (el jugador se queda quieto).
 //  3. Pica un pez -> sale "¡PICA!" y hay poco tiempo para pulsar E otra vez.
 //  4. Si llega a tiempo el pez sale disparado hacia el jugador y se guarda en la mochila
@@ -21,9 +21,12 @@ public class ZonaPesca : MonoBehaviour
     public float tiempoParaPulsar = 1f;     // margen que tienes para pulsar E cuando pica
 
     private Tilemap agua;
-    private bool jugadorCerca = false;      // true si el jugador mira al agua
-    private bool pescando = false;          // true mientras dura todo el proceso de pescar
+    private bool jugadorCerca = false;      // true si lleva la caña y mira al agua
+    // static: las herramientas lo miran para no cambiar de herramienta mientras se pesca
+    public static bool pescando = false;    // true mientras dura todo el proceso de pescar
     private PlayerMovement jugador;
+
+    private InventarioHerramientas herramientas;
 
     private GameObject panelAviso;
     private Text textoAviso;
@@ -35,6 +38,12 @@ public class ZonaPesca : MonoBehaviour
         CrearInterfaz();
     }
 
+    // Si se cambia de escena a mitad de pesca, hay que dejar la variable static como estaba
+    void OnDestroy()
+    {
+        pescando = false;
+    }
+
     void Update()
     {
         if (Time.timeScale == 0f) return; // el juego está en pausa
@@ -42,9 +51,13 @@ public class ZonaPesca : MonoBehaviour
         // Si estamos pescando, la corrutina se encarga de todo
         if (pescando || jugador == null) return;
 
-        // ¿La casilla que hay delante del jugador es agua?
+        // Las herramientas las añade InstaladorHerramientas al cargar la escena
+        if (herramientas == null) herramientas = jugador.GetComponent<InventarioHerramientas>();
+        bool conCana = herramientas != null && herramientas.HerramientaActual().tipo == TipoHerramienta.Cana;
+
+        // ¿Lleva la caña y la casilla que hay delante del jugador es agua?
         Vector3 delante = jugador.transform.position + (Vector3)(jugador.direccion * alcance);
-        jugadorCerca = agua.HasTile(agua.WorldToCell(delante));
+        jugadorCerca = conCana && agua.HasTile(agua.WorldToCell(delante));
         panelAviso.SetActive(jugadorCerca);
 
         if (jugadorCerca && Keyboard.current.eKey.wasPressedThisFrame)
@@ -58,8 +71,10 @@ public class ZonaPesca : MonoBehaviour
         pescando = true;
         jugador.bloqueado = true; // el jugador no se puede mover mientras pesca
 
-        // 1. Esperar a que pique
+        // 1. Lanzar la caña (animación de la herramienta) y esperar a que pique
         MostrarAviso("Pescando...");
+        UsarHerramienta usar = jugador.GetComponent<UsarHerramienta>();
+        yield return usar.Animar(herramientas.HerramientaActual());
         yield return new WaitForSeconds(Random.Range(esperaMinima, esperaMaxima));
 
         // 2. Ha picado: hay que pulsar E antes de que se acabe el tiempo
@@ -114,7 +129,7 @@ public class ZonaPesca : MonoBehaviour
         Transform canvas = AyudaUI.CrearCanvas("CanvasPesca", transform, 15);
 
         Image fondo = AyudaUI.CrearImagen("Aviso", canvas, Resources.Load<Sprite>("UI/panel_liso"), 3);
-        AyudaUI.Colocar(fondo.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 120f), new Vector2(260f, 50f));
+        AyudaUI.Colocar(fondo.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 185f), new Vector2(260f, 50f));
         textoAviso = AyudaUI.CrearTexto("Texto", fondo.transform, "E: pescar", 18, crema);
         textoAviso.alignment = TextAnchor.MiddleCenter;
         AyudaUI.Colocar(textoAviso.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(260f, 50f));

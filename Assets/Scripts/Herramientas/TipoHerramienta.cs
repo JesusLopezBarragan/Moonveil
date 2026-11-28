@@ -6,5 +6,6 @@ public enum TipoHerramienta
     Regadera,   // moja la tierra y hace que las zanahorias crezcan más rápido
     Pico,       // rompe rocas
     Hacha,      // rompe tocones, arbustos y corta la hierba
-    Semillas    // planta zanahorias en la tierra arada
+    Semillas,   // planta zanahorias en la tierra arada
+    Cana        // caña de pescar: junto al agua, E para pescar (ver ZonaPesca)
 }

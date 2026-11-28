@@ -53,6 +53,16 @@ public class UsarHerramienta : MonoBehaviour
     {
         if (Time.timeScale == 0f) return; // el juego está en pausa: no se hace nada
 
+        // La caña no se usa sobre una casilla (de eso se encarga ZonaPesca con la tecla E),
+        // así que con ella en la mano se esconde el selector y no hacen nada Espacio ni el clic
+        bool conCana = inventario.HerramientaActual().tipo == TipoHerramienta.Cana;
+        selector.enabled = !conCana;
+        if (conCana)
+        {
+            Secar(); // la tierra mojada se sigue secando
+            return;
+        }
+
         Vector3Int casilla = CasillaObjetivo();
 
         // 1. Mover el selector a la casilla y pintarlo blanco (se puede) o rojo (no se puede)
@@ -251,7 +261,8 @@ public class UsarHerramienta : MonoBehaviour
 
     // ---------------- Animación ----------------
 
-    IEnumerator Animar(Herramienta herramienta)
+    // Es público porque ZonaPesca también lo usa al lanzar la caña
+    public IEnumerator Animar(Herramienta herramienta)
     {
         Vector2 dir = movimiento.direccion;
         bool izquierda = dir.x < 0;
