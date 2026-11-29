@@ -7,10 +7,11 @@ public class InterfazAyuda : MonoBehaviour
 {
     private string controles =
         "W A S D o flechas:  moverse\n" +
-        "1, 2, 3, 4, 5:  elegir herramienta\n" +
+        "1, 2, 3, 4, 5, 6:  elegir herramienta\n" +
         "Rueda del ratón:  cambiar herramienta\n" +
         "Espacio o clic izquierdo:  usar herramienta\n" +
         "E:  recoger zanahoria madura\n" +
+        "E:  pescar (con la caña, mirando al agua)\n" +
         "E:  entrar en la tienda y hablar con el vendedor\n" +
         "E:  entrar en la mina y bajar de nivel\n" +
         "I o Tab:  abrir la mochila\n" +
