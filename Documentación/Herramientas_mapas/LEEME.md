@@ -12,6 +12,7 @@ La explicación completa está en `Guia_8_Los_cuatro_mapas.pdf` y `Guia_9_Fiesta
 | `crepusculo.js` | Dibuja el fondo de anochecer de la creación de personaje y la elección de mapa. |
 | `personalizado.js` | Parte el dibujo del granjero en capas en blanco y gris (base, piel, ojos, 10 peinados, 4 partes de arriba y 3 de abajo) para el diseñador de personaje, y pinta con ellas los 7 vecinos (`Assets/Resources/NPCs`). |
 | `hogar.js` | Dibuja el personaje sentado (bancos), la casa por dentro, el arcón, la mueblería (fuera y dentro), la vendedora y los 29 muebles. Escribe en `Assets/Resources/Hogar` y `Assets/Resources/Personajes`. Hay que ejecutarlo **antes** que `mapas.js` (que usa el dibujo de la mueblería). |
+| `herreria.js` | Dibuja la herrería (fuera y dentro), la fragua con fuego, el yunque, el expositor, a Bruno el herrero (`Assets/Resources/NPCs/herrero`) y los **16 iconos de herramientas mejoradas** (`pico_1` ... `hacha_4`: cobre, hierro, oro y lunar). Ver `Guia_15_Herreria_y_mejoras.pdf`. |
 
 ## Cómo usarlos
 
@@ -22,6 +23,7 @@ La explicación completa está en `Guia_8_Los_cuatro_mapas.pdf` y `Guia_9_Fiesta
 ```
 node personalizado.js
 node hogar.js
+node herreria.js
 node mapas.js
 node crepusculo.js ../../Assets/Resources/Menu/fondo_crepusculo.png
 ```
