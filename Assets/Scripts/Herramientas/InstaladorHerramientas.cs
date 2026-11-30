@@ -36,6 +36,12 @@ public static class InstaladorHerramientas
         // Si alguien ya ha puesto los scripts a mano en la escena, no hacemos nada
         if (jugador.GetComponent<InventarioHerramientas>() != null) return;
 
+        ObjetoRompible.cambios.Clear(); // NUEVO: partida nueva, nada roto todavía
+
+        // 0. El mapa y el personaje elegidos en el menú (va lo primero: cambia los tiles y mueve los objetos)
+        Mapas.Aplicar(escena);
+        PonerPersonaje(jugador);
+
         Tilemap suelo = objSuelo.GetComponent<Tilemap>();
 
         // 1. Las herramientas del jugador (los iconos están en Assets/Resources/Herramientas)
@@ -82,6 +88,82 @@ public static class InstaladorHerramientas
 
         // 8. La mina, al final del camino de arriba
         MontarMina.Montar(escena);
+
+        // 9. Los bancos: el jugador se puede sentar en ellos
+        PrepararBancos();
+
+        // 10. La casa del jugador (se puede entrar y tiene un arcón) y la mueblería
+        MontarCasa.Montar(escena);
+        MontarMuebleria.Montar(escena);
+        MontarHerreria.Montar(escena); // NUEVO: la herrería, al lado de la mueblería
+
+        // 11. Los vecinos que pasean por el pueblo (se puede hablar con ellos)
+        MontarNPCs.Montar();
+
+        // 12. La tienda, la mina y la mueblería se acaban de crear: les ponemos también los dibujos del mapa elegido
+        Mapas.CambiarDibujos();
+
+        // 13. NUEVO: si se ha pulsado CARGAR PARTIDA, se pone lo guardado (espera un frame, ver CargarPartida)
+        if (Partida.cargarAlEntrar) new GameObject("CargarPartida").AddComponent<CargarPartida>();
+    }
+
+    // Carpeta del personaje elegido (dentro de Resources/Personajes). La usa el banco para los dibujos de sentado.
+    public static string carpetaPersonaje = "granjero";
+
+    // Pone los dibujos del personaje elegido en el menú (la creación de personaje lo guarda en PlayerPrefs).
+    // 0 = granjero (ya tiene sus dibujos en la escena), 1 = aventurera, 2 = explorador
+    static void PonerPersonaje(GameObject jugador)
+    {
+        int personaje = PlayerPrefs.GetInt("moonveil_personaje_predeterminado", 0);
+        carpetaPersonaje = "granjero";
+        if (personaje == 1) carpetaPersonaje = "aventurera";
+        else if (personaje == 2) carpetaPersonaje = "explorador";
+        else if (personaje == 3) carpetaPersonaje = "personalizado";
+
+        if (carpetaPersonaje == "personalizado")
+        {
+            // 3 = el personaje diseñado en el menú: se monta por capas (pelo, ropa, ojos...)
+            DisenoPersonaje.Cargar();
+            jugador.AddComponent<PersonajeEnCapas>().Montar();
+        }
+        else if (carpetaPersonaje != "granjero")
+        {
+            CambiarPersonaje(jugador, carpetaPersonaje);
+        }
+    }
+
+    // A cada banco del mapa le añadimos una zona para sentarse (un trigger) y el script Banco
+    static void PrepararBancos()
+    {
+        foreach (SpriteRenderer sr in Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
+        {
+            string nombre = sr.gameObject.name;
+            if (nombre != "Banco" && nombre != "TroncoBanco") continue;
+
+            CircleCollider2D zona = sr.gameObject.AddComponent<CircleCollider2D>();
+            zona.isTrigger = true;
+            zona.radius = 1.1f;
+            zona.offset = new Vector2(0f, 0.2f);
+            sr.gameObject.AddComponent<Banco>();
+        }
+    }
+
+    static void CambiarPersonaje(GameObject jugador, string carpeta)
+    {
+        PlayerAnimacion animacion = jugador.GetComponent<PlayerAnimacion>();
+        if (animacion == null) return;
+
+        // Los dibujos están en Resources/Personajes/<carpeta>: "south" = abajo, "north" = arriba, "west" = de lado
+        string ruta = "Personajes/" + carpeta + "/";
+        animacion.CambiarSprites(Fotogramas(ruta, "south"), Fotogramas(ruta, "north"), Fotogramas(ruta, "west"));
+    }
+
+    // PlayerAnimacion usa 3 dibujos: [0] quieto y [1], [2] al andar (se van alternando)
+    static Sprite[] Fotogramas(string ruta, string direccion)
+    {
+        Sprite quieto = Resources.Load<Sprite>(ruta + "quieto_" + direccion);
+        Sprite paso = Resources.Load<Sprite>(ruta + "paso_" + direccion);
+        return new Sprite[] { quieto, paso, quieto };
     }
 
     // Busca en el tilemap un tile por su nombre (lo usamos para sacar el tile de tierra arada)

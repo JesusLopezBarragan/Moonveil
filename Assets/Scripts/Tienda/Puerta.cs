@@ -39,9 +39,26 @@ public class Puerta : MonoBehaviour
 
         aviso.SetActive(jugadorCerca);
 
-        if (jugadorCerca && Keyboard.current.eKey.wasPressedThisFrame)
+        if (jugadorCerca && !InterfazAbierta.Alguna() && Keyboard.current.eKey.wasPressedThisFrame)
         {
             Cruzar();
+        }
+    }
+
+    // NUEVO (cargar partida): si se guardó dentro de un edificio, se entra por la puerta
+    // cuyo destino está más cerca de donde estaba el jugador
+    public static void EntrarCerca(Vector3 posicion)
+    {
+        Puerta mejor = null;
+        foreach (Puerta puerta in FindObjectsByType<Puerta>(FindObjectsSortMode.None))
+        {
+            if (!puerta.entrar) continue;
+            if (mejor == null || Vector3.Distance(puerta.destino, posicion) < Vector3.Distance(mejor.destino, posicion)) mejor = puerta;
+        }
+        if (mejor != null)
+        {
+            if (mejor.jugador == null) mejor.jugador = GameObject.FindWithTag("Player").transform;
+            mejor.Cruzar();
         }
     }
 

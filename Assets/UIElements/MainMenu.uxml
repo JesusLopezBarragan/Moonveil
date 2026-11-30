@@ -18,6 +18,8 @@
             <!-- Botones -->
             <ui:VisualElement name="menu-buttons" class="menu-buttons">
                 <ui:Button name="btn-play" text="JUGAR" class="menu-button" />
+                <ui:Button name="btn-load" text="CARGAR PARTIDA" class="menu-button" />
+                <ui:Label name="load-info" text="" class="load-info" />
                 <ui:Button name="btn-settings" text="CONFIGURACIÓN" class="menu-button" />
                 <ui:Button name="btn-quit" text="SALIR" class="menu-button menu-button--quit" />
             </ui:VisualElement>
@@ -33,7 +35,7 @@
             <ui:VisualElement class="creation-layout">
                 <ui:VisualElement class="preview-panel">
                     <ui:Label text="VISTA PREVIA" class="section-title" />
-                    <ui:VisualElement name="character-preview" class="character-preview character-preview--0" />
+                    <ui:VisualElement name="character-preview" class="character-preview character-preview--0 personaje-0" />
                     <ui:Label name="preview-name" text="Viajero" class="preview-name" />
                     <ui:Label name="preview-appearance" text="Apariencia: Natural" class="preview-caption" />
                 </ui:VisualElement>
@@ -52,40 +54,129 @@
             </ui:VisualElement>
 
             <ui:VisualElement class="presets-panel">
-                <ui:Label text="PERSONAJES PREDETERMINADOS" class="section-title" />
-                <ui:Label text="Cinco espacios listos para añadir personajes y sprites más adelante." class="presets-caption" />
+                <ui:Label text="PERSONAJES" class="section-title" />
+                <ui:Label text="Elige con quién vas a jugar o diseña el tuyo. Puedes cambiarle el nombre." class="presets-caption" />
                 <ui:VisualElement class="preset-grid">
                     <ui:Button name="btn-preset-0" class="preset-card">
-                        <ui:VisualElement class="preset-portrait" />
-                        <ui:Label text="PLANTILLA 1" class="preset-name" />
-                        <ui:Label text="Disponible" class="preset-caption" />
+                        <ui:VisualElement class="preset-portrait personaje-0" />
+                        <ui:Label text="GRANJERO" class="preset-name" />
+                        <ui:Label text="Trabaja el campo" class="preset-caption" />
                     </ui:Button>
                     <ui:Button name="btn-preset-1" class="preset-card">
-                        <ui:VisualElement class="preset-portrait" />
-                        <ui:Label text="PLANTILLA 2" class="preset-name" />
-                        <ui:Label text="Disponible" class="preset-caption" />
+                        <ui:VisualElement class="preset-portrait personaje-1" />
+                        <ui:Label text="AVENTURERA" class="preset-name" />
+                        <ui:Label text="Viaja con su bastón" class="preset-caption" />
                     </ui:Button>
                     <ui:Button name="btn-preset-2" class="preset-card">
-                        <ui:VisualElement class="preset-portrait" />
-                        <ui:Label text="PLANTILLA 3" class="preset-name" />
-                        <ui:Label text="Disponible" class="preset-caption" />
+                        <ui:VisualElement class="preset-portrait personaje-2" />
+                        <ui:Label text="EXPLORADOR" class="preset-name" />
+                        <ui:Label text="Nunca sin su mochila" class="preset-caption" />
                     </ui:Button>
                     <ui:Button name="btn-preset-3" class="preset-card">
-                        <ui:VisualElement class="preset-portrait" />
-                        <ui:Label text="PLANTILLA 4" class="preset-name" />
-                        <ui:Label text="Disponible" class="preset-caption" />
-                    </ui:Button>
-                    <ui:Button name="btn-preset-4" class="preset-card">
-                        <ui:VisualElement class="preset-portrait" />
-                        <ui:Label text="PLANTILLA 5" class="preset-name" />
-                        <ui:Label text="Disponible" class="preset-caption" />
+                        <ui:VisualElement name="retrato-diseno" class="preset-portrait" />
+                        <ui:Label text="TU DISEÑO" class="preset-name" />
+                        <ui:Label text="Pelo, ropa, ojos..." class="preset-caption" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
 
             <ui:VisualElement class="creation-actions">
                 <ui:Button name="btn-cancel-creation" text="VOLVER" class="menu-button menu-button--secondary" />
-                <ui:Button name="btn-create-character" text="EMPEZAR AVENTURA" class="menu-button" />
+                <ui:Button name="btn-create-character" text="ELEGIR MAPA" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Diseñar personaje: se abre con la tarjeta "TU DISEÑO" -->
+        <ui:VisualElement name="design-screen" class="creation-screen" style="display: none;">
+            <ui:Label text="DISEÑA TU PERSONAJE" class="creation-title" />
+            <ui:Label text="Elige el peinado, los colores y la ropa. ¡Hay miles de combinaciones!" class="creation-subtitle" />
+            <ui:VisualElement class="creation-layout">
+                <ui:VisualElement class="preview-panel">
+                    <ui:Label text="ASÍ ERES" class="section-title" />
+                    <ui:VisualElement name="design-preview" class="design-preview" />
+                    <ui:VisualElement class="design-row girar">
+                        <ui:Button name="btn-girar-izq" text="&lt;" class="flecha" />
+                        <ui:Label text="GIRAR" class="field-title girar-texto" />
+                        <ui:Button name="btn-girar-der" text="&gt;" class="flecha" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="creation-form">
+                <ui:VisualElement class="design-row">
+                    <ui:Label text="Peinado" class="design-label" />
+                    <ui:Button name="btn-pelo-ant" text="&lt;" class="flecha" />
+                    <ui:Label name="valor-pelo" class="design-value" />
+                    <ui:Button name="btn-pelo-sig" text="&gt;" class="flecha" />
+                </ui:VisualElement>
+                <ui:VisualElement class="design-row">
+                    <ui:Label text="Color de pelo" class="design-label" />
+                    <ui:VisualElement name="colores-pelo" class="muestras" />
+                </ui:VisualElement>
+                <ui:VisualElement class="design-row">
+                    <ui:Label text="Ojos" class="design-label" />
+                    <ui:VisualElement name="colores-ojos" class="muestras" />
+                </ui:VisualElement>
+                <ui:VisualElement class="design-row">
+                    <ui:Label text="Piel" class="design-label" />
+                    <ui:VisualElement name="colores-piel" class="muestras" />
+                </ui:VisualElement>
+                <ui:VisualElement class="design-row">
+                    <ui:Label text="Parte de arriba" class="design-label" />
+                    <ui:Button name="btn-arriba-ant" text="&lt;" class="flecha" />
+                    <ui:Label name="valor-arriba" class="design-value" />
+                    <ui:Button name="btn-arriba-sig" text="&gt;" class="flecha" />
+                </ui:VisualElement>
+                <ui:VisualElement class="design-row">
+                    <ui:Label text="Color de arriba" class="design-label" />
+                    <ui:VisualElement name="colores-arriba" class="muestras" />
+                </ui:VisualElement>
+                <ui:VisualElement class="design-row">
+                    <ui:Label text="Parte de abajo" class="design-label" />
+                    <ui:Button name="btn-abajo-ant" text="&lt;" class="flecha" />
+                    <ui:Label name="valor-abajo" class="design-value" />
+                    <ui:Button name="btn-abajo-sig" text="&gt;" class="flecha" />
+                </ui:VisualElement>
+                <ui:VisualElement class="design-row">
+                    <ui:Label text="Color de abajo" class="design-label" />
+                    <ui:VisualElement name="colores-abajo" class="muestras" />
+                </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="creation-actions">
+                <ui:Button name="btn-aleatorio" text="ALEATORIO" class="menu-button menu-button--secondary" />
+                <ui:Button name="btn-diseno-listo" text="LISTO" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Elegir mapa: se ve después de crear el personaje -->
+        <ui:VisualElement name="map-screen" class="creation-screen" style="display: none;">
+            <ui:Label text="ELIGE TU MAPA" class="creation-title" />
+            <ui:Label text="Cada mapa tiene su propio paisaje. La tienda y la mina están en todos." class="creation-subtitle" />
+            <ui:VisualElement class="map-grid">
+                <ui:Button name="btn-map-0" class="map-card">
+                    <ui:VisualElement class="map-thumb map-thumb--0" />
+                    <ui:Label text="NIEVE · NAVIDAD" class="map-name" />
+                    <ui:Label text="Árbol de Navidad, luces y muñecos de nieve" class="map-caption" /><ui:Label text="ELEGIDO" class="map-elegido" />
+                </ui:Button>
+                <ui:Button name="btn-map-1" class="map-card">
+                    <ui:VisualElement class="map-thumb map-thumb--1" />
+                    <ui:Label text="MONTAÑA · FIESTA" class="map-name" />
+                    <ui:Label text="Hitos de piedras y banderines de colores" class="map-caption" /><ui:Label text="ELEGIDO" class="map-elegido" />
+                </ui:Button>
+                <ui:Button name="btn-map-2" class="map-card">
+                    <ui:VisualElement class="map-thumb map-thumb--2" />
+                    <ui:Label text="BOSQUE ENCANTADO" class="map-name" />
+                    <ui:Label text="Setas que brillan, hadas y luciérnagas" class="map-caption" /><ui:Label text="ELEGIDO" class="map-elegido" />
+                </ui:Button>
+                <ui:Button name="btn-map-3" class="map-card">
+                    <ui:VisualElement class="map-thumb map-thumb--3" />
+                    <ui:Label text="OTOÑO · HALLOWEEN" class="map-name" />
+                    <ui:Label text="Calabazas, fantasmas y un cementerio" class="map-caption" /><ui:Label text="ELEGIDO" class="map-elegido" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:Label name="map-status" text="Mapa elegido: Nieve" class="selection-status map-status" />
+            <ui:VisualElement class="creation-actions">
+                <ui:Button name="btn-back-map" text="VOLVER" class="menu-button menu-button--secondary" />
+                <ui:Button name="btn-start-game" text="EMPEZAR AVENTURA" class="menu-button" />
             </ui:VisualElement>
         </ui:VisualElement>
 

@@ -39,6 +39,14 @@ public class Cultivo : MonoBehaviour
         sr.sprite = fases[faseActual];
     }
 
+    // NUEVO (cargar partida): deja la zanahoria en la fase guardada
+    public void PonerFase(int fase)
+    {
+        faseActual = Mathf.Clamp(fase, 0, fases.Length - 1);
+        contador = 0f;
+        GetComponent<SpriteRenderer>().sprite = fases[faseActual];
+    }
+
     void Update()
     {
         // Crecer: cada cierto tiempo pasa a la siguiente fase

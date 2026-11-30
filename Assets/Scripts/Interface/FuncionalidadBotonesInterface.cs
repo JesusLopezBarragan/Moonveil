@@ -20,7 +20,16 @@ public class FuncionalidadBotonesInterface : MonoBehaviour
     private Button[] botonesAspecto;
     private Button[] botonesPredeterminados;
     private int aspectoSeleccionado;
-    private int personajePredeterminado = -1;
+    private int personajePredeterminado = 0; // 0 granjero, 1 aventurera, 2 explorador
+    private static readonly string[] nombresPersonajes = { "Granjero", "Aventurera", "Explorador" };
+    private const int PERSONAJE_DISENO = 3; // NUEVO: la cuarta tarjeta es el personaje diseñado por el jugador
+    private DisenadorPersonaje disenador;
+    private VisualElement retratoDiseno;
+    // Pantalla de elegir mapa (va después de la creación de personaje)
+    private VisualElement pantallaMapa;
+    private Button[] botonesMapa;
+    private Label estadoMapa;
+    private int mapaSeleccionado = 0;
     private static readonly Vector2Int[] resoluciones =
     {
         new Vector2Int(1280, 720),
@@ -83,6 +92,29 @@ public class FuncionalidadBotonesInterface : MonoBehaviour
         botonConfiguracion.clicked += () => mostrarConfiguracion(root);
         botonSalir.clicked += salirJuego;
         configurarCreacionPersonaje();
+        configurarCargarPartida();
+    }
+
+    // NUEVO: botón CARGAR PARTIDA. Si no hay partida guardada se queda apagado.
+    private void configurarCargarPartida()
+    {
+        Button botonCargar = vistaMenuPrincipal.Q<Button>("btn-load");
+        Label infoPartida = vistaMenuPrincipal.Q<Label>("load-info");
+        if (botonCargar == null) return;
+
+        DatosPartida datos = Partida.Leer();
+        botonCargar.SetEnabled(datos != null);
+        if (infoPartida != null)
+        {
+            infoPartida.text = datos != null ? datos.nombre + " · día " + datos.dia + " · " + datos.fecha : "No hay ninguna partida guardada";
+        }
+
+        botonCargar.clicked += () =>
+        {
+            if (!Partida.PrepararCarga()) return; // pone el mapa y el personaje guardados
+            vistaMenuPrincipal.style.display = DisplayStyle.None;
+            PantallaCarga.Empezar(SceneVideojuego);
+        };
     }
 
     private void configurarCreacionPersonaje()
@@ -102,10 +134,15 @@ public class FuncionalidadBotonesInterface : MonoBehaviour
             botonesAspecto[i].clicked += () => seleccionarAspecto(indice);
         }
 
-        botonesPredeterminados = new Button[5];
+        // NUEVO: la pantalla de diseñar personaje (se abre con la cuarta tarjeta, "TU DISEÑO")
+        disenador = new DisenadorPersonaje(vistaMenuPrincipal, alTerminarDiseno);
+        retratoDiseno = pantallaCreacion.Q<VisualElement>("retrato-diseno");
+        if (retratoDiseno != null) DisenadorPersonaje.PintarCapas(retratoDiseno, "abajo_0");
+
+        botonesPredeterminados = new Button[nombresPersonajes.Length + 1]; // los 3 personajes + "TU DISEÑO"
         for (int i = 0; i < botonesPredeterminados.Length; i++)
         {
-            // Las tarjetas se identifican con indices de 0 a 4 en el UXML.
+            // Las tarjetas se identifican con indices de 0 a 3 en el UXML (una por personaje y la del diseño).
             int indice = i;
             botonesPredeterminados[i] = pantallaCreacion.Q<Button>("btn-preset-" + indice);
             if (botonesPredeterminados[i] == null)
@@ -114,20 +151,12 @@ public class FuncionalidadBotonesInterface : MonoBehaviour
                 return;
             }
 
-            botonesPredeterminados[i].clicked += () => seleccionarPersonajePredeterminado(indice);
+            if (indice == PERSONAJE_DISENO) botonesPredeterminados[i].clicked += abrirDiseno; // "TU DISEÑO" abre el diseñador
+            else botonesPredeterminados[i].clicked += () => seleccionarPersonajePredeterminado(indice);
         }
 
-        campoNombrePersonaje.RegisterValueChangedCallback(_ =>
-        {
-            // Si se cambia el nombre de ejemplo, ya no se considera elegida esa plantilla.
-            personajePredeterminado = -1;
-            foreach (Button boton in botonesPredeterminados)
-            {
-                boton.RemoveFromClassList("preset-card--selected");
-            }
-
-            actualizarVistaPrevia();
-        });
+        // Al cambiar el nombre se sigue con el mismo personaje (solo cambia cómo se llama)
+        campoNombrePersonaje.RegisterValueChangedCallback(_ => actualizarVistaPrevia());
 
         Button botonCancelar = pantallaCreacion.Q<Button>("btn-cancel-creation");
         Button botonCrear = pantallaCreacion.Q<Button>("btn-create-character");
@@ -140,6 +169,61 @@ public class FuncionalidadBotonesInterface : MonoBehaviour
         botonCancelar.clicked += volverAlMenu;
         botonCrear.clicked += confirmarPersonaje;
         seleccionarAspecto(0);
+        seleccionarPersonajePredeterminado(0); // empieza elegido el granjero
+        configurarEleccionMapa();
+    }
+
+    private void configurarEleccionMapa()
+    {
+        pantallaMapa = vistaMenuPrincipal.Q<VisualElement>("map-screen");
+        estadoMapa = vistaMenuPrincipal.Q<Label>("map-status");
+        Button botonVolver = vistaMenuPrincipal.Q<Button>("btn-back-map");
+        Button botonEmpezar = vistaMenuPrincipal.Q<Button>("btn-start-game");
+        if (pantallaMapa == null || estadoMapa == null || botonVolver == null || botonEmpezar == null)
+        {
+            Debug.LogError("Faltan elementos de la elección de mapa en MainMenu.uxml.", this);
+            return;
+        }
+
+        // Una tarjeta por mapa: btn-map-0 ... btn-map-3
+        botonesMapa = new Button[Mapas.nombres.Length];
+        for (int i = 0; i < botonesMapa.Length; i++)
+        {
+            int indice = i; // copia para que cada botón recuerde su número
+            botonesMapa[i] = pantallaMapa.Q<Button>("btn-map-" + indice);
+            if (botonesMapa[i] == null)
+            {
+                Debug.LogError("Falta la tarjeta del mapa " + indice + " en MainMenu.uxml.", this);
+                return;
+            }
+            botonesMapa[i].clicked += () => seleccionarMapa(indice);
+        }
+
+        botonVolver.clicked += () =>
+        {
+            pantallaMapa.style.display = DisplayStyle.None;
+            pantallaCreacion.style.display = DisplayStyle.Flex;
+        };
+        botonEmpezar.clicked += empezarPartida;
+        seleccionarMapa(0);
+    }
+
+    private void seleccionarMapa(int indice)
+    {
+        mapaSeleccionado = indice;
+        for (int i = 0; i < botonesMapa.Length; i++)
+        {
+            botonesMapa[i].EnableInClassList("map-card--selected", i == indice);
+        }
+        estadoMapa.text = "Mapa elegido: " + Mapas.nombres[indice];
+    }
+
+    private void empezarPartida()
+    {
+        Mapas.elegido = mapaSeleccionado; // la granja lo lee al cargarse (Mapas.Aplicar)
+        Partida.cargarAlEntrar = false;   // NUEVO: es una partida nueva, no se carga nada
+        vistaMenuPrincipal.style.display = DisplayStyle.None; //Escondemos el menú.
+        PantallaCarga.Empezar(SceneVideojuego); //La pantalla de carga se encarga de cargar la escena del juego.
     }
 
     private void mostrarCreacionPersonaje()
@@ -174,17 +258,50 @@ public class FuncionalidadBotonesInterface : MonoBehaviour
 
     private void seleccionarPersonajePredeterminado(int indice)
     {
-        // Cambiar el TextField dispara su callback, por eso se asigna el indice despues.
-        campoNombrePersonaje.value = "Aldeano " + (indice + 1);
         personajePredeterminado = indice;
-        seleccionarAspecto(0);
+
+        // Si el nombre está vacío o es el de otro personaje, se pone el de este.
+        // Si el jugador ya ha escrito su propio nombre, se respeta.
+        string nombre = campoNombrePersonaje.value.Trim();
+        if (indice < nombresPersonajes.Length && (nombre == "" || System.Array.IndexOf(nombresPersonajes, nombre) >= 0))
+        {
+            campoNombrePersonaje.value = nombresPersonajes[indice];
+        }
 
         for (int i = 0; i < botonesPredeterminados.Length; i++)
         {
             botonesPredeterminados[i].EnableInClassList("preset-card--selected", i == indice);
+            // La vista previa enseña el dibujo del personaje elegido (clases personaje-0, -1, -2 del USS)
+            vistaPreviaPersonaje.EnableInClassList("personaje-" + i, i == indice);
         }
 
-        estadoSeleccion.text = "Plantilla " + (indice + 1) + " seleccionada. Puedes cambiar su nombre.";
+        if (indice == PERSONAJE_DISENO)
+        {
+            // El diseño propio no es un dibujo: son varias capas teñidas una encima de otra
+            DisenadorPersonaje.PintarCapas(vistaPreviaPersonaje, "abajo_0");
+            estadoSeleccion.text = "Has elegido: tu propio diseño. Pulsa la tarjeta otra vez para cambiarlo.";
+        }
+        else
+        {
+            vistaPreviaPersonaje.Clear(); // quitamos las capas del diseño si las había
+            estadoSeleccion.text = "Has elegido a: " + nombresPersonajes[indice] + ". Puedes cambiarle el nombre.";
+        }
+        actualizarVistaPrevia();
+    }
+
+    // NUEVO: al pulsar la tarjeta "TU DISEÑO" se abre la pantalla de diseño
+    private void abrirDiseno()
+    {
+        pantallaCreacion.style.display = DisplayStyle.None;
+        disenador.Mostrar();
+    }
+
+    // NUEVO: al pulsar LISTO en la pantalla de diseño se vuelve a la creación con el diseño elegido
+    private void alTerminarDiseno()
+    {
+        pantallaCreacion.style.display = DisplayStyle.Flex;
+        if (retratoDiseno != null) DisenadorPersonaje.PintarCapas(retratoDiseno, "abajo_0");
+        seleccionarPersonajePredeterminado(PERSONAJE_DISENO);
     }
 
     private void actualizarVistaPrevia()
@@ -209,8 +326,10 @@ public class FuncionalidadBotonesInterface : MonoBehaviour
         PlayerPrefs.SetInt(CLAVE_ASPECTO_PERSONAJE, aspectoSeleccionado);
         PlayerPrefs.SetInt(CLAVE_PERSONAJE_PREDETERMINADO, personajePredeterminado);
         PlayerPrefs.Save();
-        vistaMenuPrincipal.style.display = DisplayStyle.None; //Escondemos el menú.
-        PantallaCarga.Empezar(SceneVideojuego); //La pantalla de carga se encarga de cargar la escena del juego.
+
+        // Ahora toca elegir el mapa (la partida empieza desde esa pantalla)
+        pantallaCreacion.style.display = DisplayStyle.None;
+        pantallaMapa.style.display = DisplayStyle.Flex;
     }
 
     private void mostrarConfiguracion(VisualElement root)
@@ -244,6 +363,14 @@ public class FuncionalidadBotonesInterface : MonoBehaviour
         }
 
         configurarOpciones(controlVolumen, controlPantallaCompleta, controlResolucion, controlFps);
+
+        // NUEVO: tamaño de la interfaz del juego (también se puede cambiar en la pausa)
+        Slider controlEscala = vistaConfiguracion.Q<Slider>("slider-ui-scale");
+        if (controlEscala != null)
+        {
+            controlEscala.SetValueWithoutNotify(EscalaInterfaz.Valor);
+            controlEscala.RegisterValueChangedCallback(evt => EscalaInterfaz.Guardar(evt.newValue));
+        }
 
         // La plantilla ocupa el espacio disponible y se muestra su panel, que en el UXML empieza oculto.
         vistaConfiguracion.style.flexGrow = 1;

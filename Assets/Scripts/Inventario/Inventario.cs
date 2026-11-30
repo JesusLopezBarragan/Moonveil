@@ -53,7 +53,8 @@ public class Inventario : MonoBehaviour
     {
         for (int i = 0; i < ranuras.Length; i++)
         {
-            if (ranuras[i].nombre == nombre && ranuras[i].cantidad < maximoPorRanura) return i;
+            // (los huecos con herramienta no se apilan)
+            if (ranuras[i].herramienta == null && ranuras[i].nombre == nombre && ranuras[i].cantidad < maximoPorRanura) return i;
         }
         for (int i = 0; i < ranuras.Length; i++)
         {
@@ -71,6 +72,24 @@ public class Inventario : MonoBehaviour
             if (ranuras[i].nombre == nombre) total += ranuras[i].cantidad;
         }
         return total;
+    }
+
+    // NUEVO (arcón): saca "cantidad" objetos de un tipo. Devuelve false si no hay suficientes (y no saca nada).
+    public bool Quitar(string nombre, int cantidad)
+    {
+        if (Contar(nombre) < cantidad) return false;
+
+        // Vamos vaciando huecos de ese objeto hasta quitar todo lo que hace falta
+        for (int i = 0; i < ranuras.Length && cantidad > 0; i++)
+        {
+            if (ranuras[i].nombre != nombre) continue;
+
+            int quitar = Mathf.Min(ranuras[i].cantidad, cantidad);
+            ranuras[i].cantidad -= quitar;
+            cantidad -= quitar;
+            if (ranuras[i].cantidad == 0) ranuras[i] = new Ranura(); // el hueco se queda vacío
+        }
+        return true;
     }
 
     // NUEVO (tienda): saca de la mochila todos los objetos de un tipo y devuelve cuántos había

@@ -7,14 +7,17 @@ using UnityEngine.SceneManagement;
 // Funciona igual que la tienda: se entra y se sale con la clase Puerta.
 public static class MontarMina
 {
-    static Vector3 baseEntrada = new Vector3(47f, 65.5f, 0f);   // centro de abajo de la entrada
+    static Vector3 baseOriginal = new Vector3(47f, 65.5f, 0f);  // centro de abajo de la entrada en el mapa original
     // El centro acaba en .5 para que las casillas de dentro cuadren con las del mapa
     static Vector3 centroSala = new Vector3(300.5f, 0f, 0f);
 
     public static void Montar(Scene escena)
     {
+        // Mapas.Mover refleja la posición si el mapa elegido está dado la vuelta
+        Vector3 baseEntrada = Mapas.Mover(baseOriginal);
+
         // Quitamos los árboles y plantas que había donde va la entrada
-        MontarTienda.LimpiarZona(escena, new Vector2(43f, 64f), new Vector2(51f, 71f));
+        MontarTienda.LimpiarZona(escena, Mapas.Mover(new Vector3(43f, 64f, 0f)), Mapas.Mover(new Vector3(51f, 71f, 0f)));
 
         Vector3 esquina = centroSala + new Vector3(-7.5f, -5f, 0f); // esquina de abajo a la izquierda de la sala
 

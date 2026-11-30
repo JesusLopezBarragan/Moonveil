@@ -1,9 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 // Ventana de la mochila: una cuadrícula de 5x5 que se abre y se cierra con la tecla I (o Tab).
 // Al pasar el ratón por encima de un hueco se ve el nombre del objeto en el título.
+// NUEVO: con el ratón se mueven cosas: un clic coge lo de un hueco y otro clic lo deja en otro.
+// Las herramientas pueden ir y venir entre la barra de herramientas y la mochila;
+// en la barra solo caben herramientas.
 public class InterfazInventario : MonoBehaviour
 {
     public Inventario inventario;
@@ -28,6 +32,13 @@ public class InterfazInventario : MonoBehaviour
     private Sprite spriteRanura;
     private Sprite spriteRanuraEncima;
 
+    // NUEVO: lo que se ha cogido con el ratón (-1 = nada). Solo uno de los dos puede valer algo.
+    private int cogidoBarra = -1;
+    private int cogidoMochila = -1;
+    private Image enMano;           // el dibujo que sigue al ratón
+    private string mensaje = "";
+    private float tiempoMensaje = 0f;
+
     void Start()
     {
         abierto = false;
@@ -49,6 +60,7 @@ public class InterfazInventario : MonoBehaviour
         {
             abierto = !abierto;   // si estaba abierto se cierra y al revés
             ventana.SetActive(abierto);
+            Soltar(); // al abrir o cerrar no se queda nada cogido
         }
 
         if (!abierto) return; // si está cerrada no hace falta actualizar nada
@@ -64,6 +76,13 @@ public class InterfazInventario : MonoBehaviour
                 iconos[i].enabled = false;
                 cantidades[i].text = "";
             }
+            else if (ranura.herramienta != null)
+            {
+                // NUEVO: una herramienta guardada en la mochila (sin número, no se apilan)
+                iconos[i].enabled = true;
+                iconos[i].sprite = ranura.herramienta.icono;
+                cantidades[i].text = "";
+            }
             else
             {
                 iconos[i].enabled = true;
@@ -72,10 +91,11 @@ public class InterfazInventario : MonoBehaviour
             }
 
             // 3. Si el ratón está encima del hueco, marco dorado y guardamos el nombre
-            if (RatonEncima(fondos[i].rectTransform))
+            if (RatonEncima(fondos[i].rectTransform) || i == cogidoMochila)
             {
                 fondos[i].sprite = spriteRanuraEncima;
-                if (!ranura.EstaVacia()) nombreEncima = ranura.nombre + "  x" + ranura.cantidad;
+                if (ranura.herramienta != null) nombreEncima = Mejoras.Nombre(ranura.herramienta);
+                else if (!ranura.EstaVacia()) nombreEncima = ranura.nombre + "  x" + ranura.cantidad;
             }
             else
             {
@@ -83,9 +103,157 @@ public class InterfazInventario : MonoBehaviour
             }
         }
 
-        // 4. El título enseña el objeto que señala el ratón, o "Mochila" si no señala nada
-        if (nombreEncima != "") titulo.text = nombreEncima;
+        // NUEVO: el ratón encima de un hueco de la barra también dice qué herramienta es
+        InventarioHerramientas barra = InterfazHerramientas.instancia.inventario;
+        int huecoBarra = HuecoBarraEncima();
+        if (huecoBarra != -1 && barra.herramientas[huecoBarra] != null) nombreEncima = Mejoras.Nombre(barra.herramientas[huecoBarra]);
+
+        // 4. El título enseña un aviso, el objeto que señala el ratón, o "Mochila" si no señala nada
+        tiempoMensaje -= Time.deltaTime;
+        if (tiempoMensaje > 0f) titulo.text = mensaje;
+        else if (nombreEncima != "") titulo.text = nombreEncima;
         else titulo.text = "Mochila";
+
+        // 5. NUEVO: coger y dejar con el clic izquierdo
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) Clic(huecoBarra, HuecoMochilaEncima());
+
+        // El dibujo de lo cogido sigue al ratón (en un Canvas "Overlay" la posición es la de la pantalla)
+        enMano.enabled = cogidoBarra != -1 || cogidoMochila != -1;
+        if (enMano.enabled && Mouse.current != null) enMano.rectTransform.position = Mouse.current.position.ReadValue();
+    }
+
+    // ---------------- NUEVO: mover herramientas y objetos ----------------
+
+    void Clic(int barra, int mochila)
+    {
+        InventarioHerramientas herramientas = InterfazHerramientas.instancia.inventario;
+
+        // Clic fuera de los huecos: se suelta lo que había cogido
+        if (barra == -1 && mochila == -1)
+        {
+            Soltar();
+            return;
+        }
+
+        // 1. No había nada cogido: coger lo del hueco (si no está vacío)
+        if (cogidoBarra == -1 && cogidoMochila == -1)
+        {
+            if (barra != -1 && herramientas.herramientas[barra] != null)
+            {
+                cogidoBarra = barra;
+                enMano.sprite = herramientas.herramientas[barra].icono;
+                InterfazHerramientas.instancia.Marcar(barra, true);
+            }
+            else if (mochila != -1 && !inventario.ranuras[mochila].EstaVacia())
+            {
+                cogidoMochila = mochila;
+                enMano.sprite = iconos[mochila].sprite;
+            }
+            return;
+        }
+
+        // 2. Ya había algo cogido: dejarlo en el hueco del clic
+        if (cogidoBarra != -1)
+        {
+            if (barra != -1) IntercambiarEnBarra(cogidoBarra, barra);
+            else DeBarraAMochila(cogidoBarra, mochila);
+        }
+        else
+        {
+            if (mochila != -1) IntercambiarEnMochila(cogidoMochila, mochila);
+            else DeMochilaABarra(cogidoMochila, barra);
+        }
+        Soltar();
+    }
+
+    void Soltar()
+    {
+        if (cogidoBarra != -1 && InterfazHerramientas.instancia != null) InterfazHerramientas.instancia.Marcar(cogidoBarra, false);
+        cogidoBarra = -1;
+        cogidoMochila = -1;
+    }
+
+    void IntercambiarEnBarra(int a, int b)
+    {
+        List<Herramienta> lista = InterfazHerramientas.instancia.inventario.herramientas;
+        Herramienta aux = lista[a];
+        lista[a] = lista[b];
+        lista[b] = aux;
+    }
+
+    void IntercambiarEnMochila(int a, int b)
+    {
+        Ranura aux = inventario.ranuras[a];
+        inventario.ranuras[a] = inventario.ranuras[b];
+        inventario.ranuras[b] = aux;
+    }
+
+    void DeBarraAMochila(int barra, int mochila)
+    {
+        List<Herramienta> lista = InterfazHerramientas.instancia.inventario.herramientas;
+        Ranura destino = inventario.ranuras[mochila];
+
+        if (destino.EstaVacia())
+        {
+            // Hueco libre: la herramienta pasa a la mochila y en la barra queda un hueco vacío
+            inventario.ranuras[mochila] = Ranura.ConHerramienta(lista[barra]);
+            lista[barra] = null;
+        }
+        else if (destino.herramienta != null)
+        {
+            // Había otra herramienta: se cambian de sitio
+            Herramienta deLaMochila = destino.herramienta;
+            inventario.ranuras[mochila] = Ranura.ConHerramienta(lista[barra]);
+            lista[barra] = deLaMochila;
+        }
+        else
+        {
+            Avisar("Ahí hay objetos: déjala en un hueco libre");
+        }
+    }
+
+    void DeMochilaABarra(int mochila, int barra)
+    {
+        List<Herramienta> lista = InterfazHerramientas.instancia.inventario.herramientas;
+        Ranura origen = inventario.ranuras[mochila];
+
+        if (origen.herramienta == null)
+        {
+            Avisar("En la barra solo caben herramientas");
+            return;
+        }
+
+        // Si en la barra había otra herramienta, va a la mochila en su lugar
+        Herramienta deLaBarra = lista[barra];
+        lista[barra] = origen.herramienta;
+        if (deLaBarra == null) inventario.ranuras[mochila] = new Ranura();
+        else inventario.ranuras[mochila] = Ranura.ConHerramienta(deLaBarra);
+    }
+
+    void Avisar(string texto)
+    {
+        mensaje = texto;
+        tiempoMensaje = 2f;
+    }
+
+    // Qué hueco hay debajo del ratón (-1 = ninguno)
+    int HuecoMochilaEncima()
+    {
+        for (int i = 0; i < fondos.Length; i++)
+        {
+            if (RatonEncima(fondos[i].rectTransform)) return i;
+        }
+        return -1;
+    }
+
+    int HuecoBarraEncima()
+    {
+        InterfazHerramientas barra = InterfazHerramientas.instancia;
+        for (int i = 0; i < barra.NumeroHuecos(); i++)
+        {
+            if (RatonEncima(barra.Hueco(i))) return i;
+        }
+        return -1;
     }
 
     bool RatonEncima(RectTransform rt)
@@ -150,5 +318,17 @@ public class InterfazInventario : MonoBehaviour
                 cantidades[i] = cantidad;
             }
         }
+
+        // NUEVO: explicación debajo de la mochila y el dibujo que sigue al ratón
+        Text ayuda = AyudaUI.CrearTexto("Ayuda", ventana.transform, "Clic: coger y dejar.  Las herramientas se pueden mover entre la barra y la mochila.", 16, colorCrema);
+        ayuda.alignment = TextAnchor.MiddleCenter;
+        ayuda.gameObject.AddComponent<Outline>().effectColor = colorMarron;
+        AyudaUI.Colocar(ayuda.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 40f - alto / 2f - 20f), new Vector2(760f, 24f));
+
+        enMano = AyudaUI.CrearImagen("EnMano", ventana.transform, null, 0);
+        enMano.preserveAspect = true;
+        enMano.raycastTarget = false;
+        AyudaUI.Colocar(enMano.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(52f, 52f));
+        enMano.enabled = false;
     }
 }

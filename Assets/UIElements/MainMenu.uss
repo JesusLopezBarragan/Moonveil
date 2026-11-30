@@ -135,36 +135,54 @@
     color: rgba(225, 230, 255, 0.4);
 }
 
-/* ============ CREACIÓN Y SELECCIÓN DE PERSONAJES ============ */
+/* ============ CREACIÓN DE PERSONAJE Y ELECCIÓN DE MAPA ============ */
+/* Colores de "anochecer": un paso intermedio entre el menú (noche azul) */
+/* y la pantalla de carga (atardecer con madera y crema).               */
 .creation-screen {
-    align-self: stretch;
-    flex-grow: 1;
-    width: 100%;
+    --twi-panel: rgba(42, 28, 54, 0.84);
+    --twi-panel-oscuro: rgba(26, 18, 36, 0.82);
+    --twi-borde: rgba(232, 176, 110, 0.5);
+    --twi-borde-fuerte: rgb(255, 214, 140);
+    --twi-texto: rgb(255, 243, 214);
+    --twi-texto-suave: rgba(255, 236, 214, 0.78);
+    --twi-acento: rgb(240, 186, 120);
+    --twi-boton: rgba(96, 54, 82, 0.94);
+    --twi-boton-encima: rgba(186, 104, 84, 0.96);
+
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
     padding: 22px 4%;
     align-items: center;
     justify-content: center;
-    background-color: rgba(10, 12, 28, 0.78);
+    background-color: rgb(30, 26, 60);
+    background-image: url('project://database/Assets/Resources/Menu/fondo_crepusculo.png');
+    -unity-background-scale-mode: scale-and-crop;
 }
 
 .creation-title {
-    font-size: 34px;
+    font-size: 36px;
     letter-spacing: 5px;
     -unity-font-style: bold;
-    color: var(--color-moon);
+    color: var(--twi-texto);
+    text-shadow: 0 2px 6px rgba(20, 10, 30, 0.9);
 }
 
 .creation-subtitle {
     margin-top: 5px;
     margin-bottom: 16px;
     font-size: 17px;
-    color: var(--color-text);
+    color: var(--twi-texto-suave);
+    text-shadow: 0 1px 4px rgba(20, 10, 30, 0.9);
 }
 
 .creation-layout {
     flex-direction: row;
     align-items: stretch;
     width: 100%;
-    max-width: 1280px;
+    max-width: 1180px;
     min-height: 250px;
 }
 
@@ -172,9 +190,9 @@
 .creation-form,
 .presets-panel {
     padding: 16px;
-    background-color: rgba(25, 30, 65, 0.88);
+    background-color: var(--twi-panel);
     border-width: 2px;
-    border-color: rgba(140, 160, 255, 0.45);
+    border-color: var(--twi-borde);
     border-radius: 12px;
 }
 
@@ -196,16 +214,32 @@
     font-size: 17px;
     letter-spacing: 2px;
     -unity-font-style: bold;
-    color: var(--color-moon);
+    color: var(--twi-acento);
 }
 
+/* La vista previa enseña el personaje elegido (clases personaje-0, -1, -2) */
 .character-preview {
-    width: 74px;
-    height: 118px;
+    width: 110px;
+    height: 130px;
     margin-top: 7px;
     margin-bottom: 5px;
-    background-image: url('project://database/Assets/Sprites/Personaje/jugador_abajo_0.png');
+    background-color: var(--twi-panel-oscuro);
+    border-width: 2px;
+    border-color: var(--twi-borde);
+    border-radius: 10px;
     -unity-background-scale-mode: scale-to-fit;
+}
+
+.personaje-0 {
+    background-image: url('project://database/Assets/Resources/Personajes/granjero/quieto_south.png');
+}
+
+.personaje-1 {
+    background-image: url('project://database/Assets/Resources/Personajes/aventurera/quieto_south.png');
+}
+
+.personaje-2 {
+    background-image: url('project://database/Assets/Resources/Personajes/explorador/quieto_south.png');
 }
 
 .character-preview--0 {
@@ -223,14 +257,14 @@
 .preview-name {
     font-size: 20px;
     -unity-font-style: bold;
-    color: var(--color-text);
+    color: var(--twi-texto);
 }
 
 .preview-caption,
 .presets-caption,
 .selection-status {
     font-size: 13px;
-    color: rgba(225, 230, 255, 0.75);
+    color: var(--twi-texto-suave);
 }
 
 .name-field {
@@ -240,13 +274,13 @@
 
 .name-field .unity-base-field__label {
     min-width: 80px;
-    color: var(--color-text);
+    color: var(--twi-texto);
 }
 
 .name-field .unity-base-text-field__input {
-    color: var(--color-text);
-    background-color: rgba(10, 12, 28, 0.85);
-    border-color: rgba(140, 160, 255, 0.5);
+    color: var(--twi-texto);
+    background-color: var(--twi-panel-oscuro);
+    border-color: var(--twi-borde);
 }
 
 .appearance-options {
@@ -259,28 +293,29 @@
     min-width: 115px;
     height: 42px;
     margin-right: 10px;
-    color: var(--color-text);
+    color: var(--twi-texto);
     border-width: 2px;
-    border-color: rgba(220, 228, 255, 0.3);
+    border-color: rgba(255, 236, 214, 0.25);
     border-radius: 8px;
     -unity-font-style: bold;
 }
 
 .appearance-button--0 {
-    background-color: rgb(104, 93, 73);
+    background-color: rgb(110, 84, 64);
 }
 
 .appearance-button--1 {
-    background-color: rgb(67, 112, 78);
+    background-color: rgb(70, 104, 76);
 }
 
 .appearance-button--2 {
-    background-color: rgb(83, 91, 151);
+    background-color: rgb(84, 80, 140);
 }
 
 .appearance-button--selected,
-.preset-card--selected {
-    border-color: var(--color-moon);
+.preset-card--selected,
+.map-card--selected {
+    border-color: var(--twi-borde-fuerte);
     border-width: 3px;
 }
 
@@ -291,7 +326,7 @@
 
 .presets-panel {
     width: 100%;
-    max-width: 1280px;
+    max-width: 1180px;
     margin-top: 12px;
     padding: 12px 16px;
 }
@@ -307,47 +342,108 @@
 }
 
 .preset-card {
-    width: 18.5%;
-    min-width: 112px;
-    height: 112px;
+    width: 24%;
+    height: 120px;
     padding: 7px;
     align-items: center;
     justify-content: center;
-    background-color: rgba(10, 12, 28, 0.7);
+    background-color: var(--twi-panel-oscuro);
     border-width: 2px;
-    border-color: rgba(140, 160, 255, 0.35);
+    border-color: var(--twi-borde);
     border-radius: 8px;
+    transition-duration: 0.15s;
 }
 
-.preset-card:hover {
-    background-color: rgba(70, 85, 170, 0.65);
-    border-color: var(--color-moon);
+.preset-card:hover,
+.map-card:hover {
+    background-color: rgba(120, 66, 80, 0.75);
+    border-color: var(--twi-borde-fuerte);
+    scale: 1.03 1.03;
 }
 
 .preset-portrait {
-    width: 24px;
-    height: 38px;
+    width: 56px;
+    height: 64px;
     margin-bottom: 3px;
-    background-image: url('project://database/Assets/Sprites/Personaje/jugador_abajo_0.png');
     -unity-background-scale-mode: scale-to-fit;
-    -unity-background-image-tint-color: rgb(190, 200, 255);
 }
 
-.preset-name {
-    font-size: 12px;
+.preset-name,
+.map-name {
+    font-size: 13px;
     -unity-font-style: bold;
-    color: var(--color-text);
+    letter-spacing: 1px;
+    color: var(--twi-texto);
 }
 
-.preset-caption {
+.preset-caption,
+.map-caption {
     font-size: 11px;
-    color: rgba(225, 230, 255, 0.65);
+    color: var(--twi-texto-suave);
 }
 
+/* ---------- Elegir mapa ---------- */
+.map-grid {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1180px;
+}
+
+.map-card {
+    width: 250px;
+    height: 274px;
+    margin: 8px;
+    padding: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: var(--twi-panel);
+    border-width: 2px;
+    border-color: var(--twi-borde);
+    border-radius: 10px;
+    transition-duration: 0.15s;
+}
+
+/* La imagen chiquitita de cada mapa (se genera a partir del mapa de verdad) */
+.map-thumb {
+    width: 224px;
+    height: 164px;
+    margin-bottom: 8px;
+    border-width: 2px;
+    border-color: rgba(20, 10, 30, 0.9);
+    border-radius: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.map-thumb--0 {
+    background-image: url('project://database/Assets/Resources/Menu/mapa_nieve.png');
+}
+
+.map-thumb--1 {
+    background-image: url('project://database/Assets/Resources/Menu/mapa_montana.png');
+}
+
+.map-thumb--2 {
+    background-image: url('project://database/Assets/Resources/Menu/mapa_bosque.png');
+}
+
+.map-thumb--3 {
+    background-image: url('project://database/Assets/Resources/Menu/mapa_otono.png');
+}
+
+.map-status {
+    margin-top: 10px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: var(--twi-acento);
+}
+
+/* ---------- Botones de abajo ---------- */
 .creation-actions {
     flex-direction: row;
     justify-content: center;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .creation-actions .menu-button {
@@ -356,8 +452,153 @@
     margin: 0 8px;
     font-size: 17px;
     letter-spacing: 2px;
+    color: var(--twi-texto);
+    background-color: var(--twi-boton);
+    border-color: var(--twi-borde);
+}
+
+.creation-actions .menu-button:hover {
+    background-color: var(--twi-boton-encima);
+    border-color: var(--twi-borde-fuerte);
 }
 
 .creation-actions .menu-button--secondary {
-    background-color: rgba(25, 30, 65, 0.75);
+    background-color: var(--twi-panel-oscuro);
+}
+
+/* ---------- Tarjeta elegida (personaje o mapa) ---------- */
+/* Va al final y con dos clases (.map-card.map-card--selected) para que gane a las reglas   */
+/* de .map-card y .preset-card: así la tarjeta elegida se queda marcada hasta que elijas otra. */
+.preset-card.preset-card--selected,
+.map-card.map-card--selected {
+    border-color: rgb(255, 214, 140);
+    border-width: 4px;
+    background-color: rgba(150, 84, 70, 0.88);
+}
+
+.map-card.map-card--selected .map-name,
+.preset-card.preset-card--selected .preset-name {
+    color: rgb(255, 214, 140);
+}
+
+/* La etiqueta "ELEGIDO" solo se ve en la tarjeta elegida */
+.map-elegido {
+    display: none;
+    margin-top: 6px;
+    padding: 2px 10px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    color: rgb(42, 28, 32);
+    background-color: rgb(255, 214, 140);
+    border-radius: 8px;
+}
+
+.map-card.map-card--selected .map-elegido {
+    display: flex;
+}
+
+/* ---------- Diseñar personaje ---------- */
+.design-preview {
+    width: 150px;
+    height: 230px;
+    margin: 8px 0;
+    background-color: var(--twi-panel-oscuro);
+    border-width: 2px;
+    border-color: var(--twi-borde);
+    border-radius: 10px;
+}
+
+/* Cada capa del personaje (base, piel, ojos, ropa, pelo) ocupa todo su contenedor */
+.capa-personaje {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.design-row {
+    flex-direction: row;
+    align-items: center;
+    margin: 3px 0;
+}
+
+.design-label {
+    width: 150px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: var(--twi-texto);
+}
+
+.design-value {
+    width: 210px;
+    font-size: 15px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    color: var(--twi-acento);
+}
+
+.flecha {
+    width: 34px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: var(--twi-texto);
+    background-color: var(--twi-boton);
+    border-width: 2px;
+    border-color: var(--twi-borde);
+    border-radius: 6px;
+}
+
+.flecha:hover {
+    background-color: var(--twi-boton-encima);
+}
+
+.girar {
+    justify-content: center;
+}
+
+.girar-texto {
+    margin: 0 10px;
+}
+
+.muestras {
+    flex-direction: row;
+}
+
+.muestra-color {
+    width: 28px;
+    height: 28px;
+    margin: 0 5px 0 0;
+    padding: 0;
+    border-width: 2px;
+    border-color: rgba(20, 10, 30, 0.85);
+    border-radius: 6px;
+}
+
+.muestra-color.muestra-color--elegida {
+    border-width: 3px;
+    border-color: rgb(255, 214, 140);
+    scale: 1.15 1.15;
+}
+
+
+
+/* ============ CARGAR PARTIDA (NUEVO) ============ */
+/* Sin partida guardada el botón se ve apagado y no se puede pulsar */
+.menu-button:disabled {
+    opacity: 0.4;
+    scale: 1 1;
+}
+
+/* Fecha de la partida guardada, debajo del botón */
+.load-info {
+    margin: -4px 0 4px 0;
+    font-size: 14px;
+    color: rgba(225, 230, 255, 0.6);
+    -unity-text-align: middle-center;
 }

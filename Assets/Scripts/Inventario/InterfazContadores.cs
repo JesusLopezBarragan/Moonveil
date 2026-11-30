@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 // Marcador de arriba a la izquierda con las zanahorias y las monedas.
@@ -16,6 +16,7 @@ public class InterfazContadores : MonoBehaviour
     private int monedasAntes = 0;
     private float saltoZanahorias = 0f;   // de 1 a 0: lo que queda de la animación
     private float saltoMonedas = 0f;
+    private RectTransform panel;          // NUEVO: para cambiar su tamaño desde Configuración
 
     void Start()
     {
@@ -25,15 +26,19 @@ public class InterfazContadores : MonoBehaviour
 
         Transform canvas = AyudaUI.CrearCanvas("CanvasContadores", transform, 10);
 
-        Image panel = AyudaUI.CrearImagen("PanelContadores", canvas, Resources.Load<Sprite>("UI/panel_liso"), 3);
-        AyudaUI.Colocar(panel.rectTransform, new Vector2(0f, 1f), new Vector2(16f, -16f), new Vector2(230f, 152f));
+        Image fondo = AyudaUI.CrearImagen("PanelContadores", canvas, Resources.Load<Sprite>("UI/panel_liso"), 3);
+        panel = fondo.rectTransform;
+        AyudaUI.Colocar(panel, new Vector2(0f, 1f), new Vector2(16f, -16f), new Vector2(230f, 152f));
 
-        numeroZanahorias = CrearFila(panel.transform, "Zanahorias", "Objetos/zanahoria", -18f);
-        numeroMonedas = CrearFila(panel.transform, "Monedas", "Objetos/moneda", -78f);
+        numeroZanahorias = CrearFila(panel, "Zanahorias", "Objetos/zanahoria", -18f);
+        numeroMonedas = CrearFila(panel, "Monedas", "Objetos/moneda", -78f);
     }
 
     void Update()
     {
+        // NUEVO: tamaño de la interfaz (se cambia en Configuración). El panel crece desde su esquina de arriba a la izquierda.
+        panel.localScale = Vector3.one * EscalaInterfaz.Valor;
+
         // Las zanahorias son las que hay en la mochila; las monedas, las de ControladorJuego
         int zanahorias = 0;
         if (Inventario.instancia != null) zanahorias = Inventario.instancia.Contar("Zanahoria");

@@ -60,6 +60,19 @@ public static class AyudaUI
         return texto;
     }
 
+    // NUEVO: cartel de aviso abajo en la pantalla ("E: sentarse", "E: abrir el arcón"...). Empieza escondido.
+    public static GameObject CrearAviso(Transform padre, string texto)
+    {
+        Transform canvas = CrearCanvas("CanvasAviso", padre, 15);
+        Image fondo = CrearImagen("Aviso", canvas, Resources.Load<Sprite>("UI/panel_liso"), 3);
+        Colocar(fondo.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 120f), new Vector2(240f, 50f));
+        Text etiqueta = CrearTexto("Texto", fondo.transform, texto, 18, new Color32(255, 243, 214, 255));
+        etiqueta.alignment = TextAnchor.MiddleCenter;
+        Colocar(etiqueta.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(240f, 50f));
+        fondo.gameObject.SetActive(false);
+        return fondo.gameObject;
+    }
+
     // Coloca un elemento: "ancla" es el punto del padre al que se engancha
     // (0,0 = abajo izquierda, 0.5,0.5 = centro, 1,1 = arriba derecha)
     public static void Colocar(RectTransform rt, Vector2 ancla, Vector2 posicion, Vector2 tamano)
