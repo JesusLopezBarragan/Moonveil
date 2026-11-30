@@ -20,10 +20,10 @@ public static class Mejoras
     public static readonly int[] cantidad2 = { 0, 10, 5, 5, 10 };
     public static readonly int[] monedas = { 0, 50, 150, 300, 600 };
 
-    // Las semillas no se mejoran
+    // Las semillas y la caña de pescar no se mejoran (solo hay dibujos mejorados de azada, regadera, pico y hacha)
     public static bool SePuedeMejorar(Herramienta herramienta)
     {
-        return herramienta.tipo != TipoHerramienta.Semillas;
+        return herramienta.tipo != TipoHerramienta.Semillas && herramienta.tipo != TipoHerramienta.Cana;
     }
 
     // "Pico", "Pico de cobre", "Pico lunar"...

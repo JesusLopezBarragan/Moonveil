@@ -3,12 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Guarda las herramientas del jugador y cuál tiene seleccionada.
-<<<<<<< Updated upstream
 // Se cambia con las teclas 1-6 o con la rueda del ratón.
-=======
-// Se cambia con las teclas 1-5 o con la rueda del ratón.
 // NUEVO: un hueco de la lista puede ser null (la herramienta está en la mochila).
->>>>>>> Stashed changes
 public class InventarioHerramientas : MonoBehaviour
 {
     public List<Herramienta> herramientas = new List<Herramienta>();

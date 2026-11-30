@@ -289,7 +289,9 @@ public class HerramientaGuardada
     public Herramienta Crear()
     {
         if (nombre == "") return null;
-        string icono = tipo == TipoHerramienta.Semillas ? "semillas" : nombre.ToLower();
+        string icono = nombre.ToLower();
+        if (tipo == TipoHerramienta.Semillas) icono = "semillas";
+        else if (tipo == TipoHerramienta.Cana) icono = "cana";
         if (nivel > 0) icono += "_" + nivel;
         Herramienta herramienta = new Herramienta(nombre, tipo, Resources.Load<Sprite>("Herramientas/" + icono));
         herramienta.nivel = nivel;
