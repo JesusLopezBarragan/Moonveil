@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Guarda las herramientas del jugador y cuál tiene seleccionada.
-// Se cambia con las teclas 1-6 o con la rueda del ratón.
+// Se cambia con las teclas 1-7 o con la rueda del ratón.
 // NUEVO: un hueco de la lista puede ser null (la herramienta está en la mochila).
 public class InventarioHerramientas : MonoBehaviour
 {
@@ -26,6 +26,7 @@ public class InventarioHerramientas : MonoBehaviour
             if (teclado.digit4Key.wasPressedThisFrame) Seleccionar(3);
             if (teclado.digit5Key.wasPressedThisFrame) Seleccionar(4);
             if (teclado.digit6Key.wasPressedThisFrame) Seleccionar(5);
+            if (teclado.digit7Key.wasPressedThisFrame) Seleccionar(6); // NUEVO: la espada
         }
 
         // 2. Rueda del ratón: hacia abajo pasa a la siguiente, hacia arriba a la anterior

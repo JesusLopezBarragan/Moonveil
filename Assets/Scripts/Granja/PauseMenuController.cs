@@ -112,7 +112,7 @@ public class PauseMenuController : MonoBehaviour
     private void Update()
     {
         // Si se está hablando con el vendedor, Esc solo cierra la conversación (no pausa)
-        if (Vendedor.conversacionAbierta || VentanaCompra.abierta || VentanaHerreria.abierta || CajaDialogo.abierta) return;
+        if (Vendedor.conversacionAbierta || VentanaCompra.abierta || VentanaHerreria.abierta || CajaDialogo.abierta || ColocarMueble.activo || Vida.desmayado) return;
 
         if (accionPausa != null && accionPausa.WasPressedThisFrame())
         {

@@ -52,6 +52,7 @@ public static class InstaladorHerramientas
         inventario.herramientas.Add(new Herramienta("Hacha", TipoHerramienta.Hacha, Resources.Load<Sprite>("Herramientas/hacha")));
         inventario.herramientas.Add(new Herramienta("Semillas de zanahoria", TipoHerramienta.Semillas, Resources.Load<Sprite>("Herramientas/semillas")));
         inventario.herramientas.Add(new Herramienta("Caña de pescar", TipoHerramienta.Cana, Resources.Load<Sprite>("Herramientas/cana")));
+        inventario.herramientas.Add(new Herramienta("Espada", TipoHerramienta.Espada, Resources.Load<Sprite>("Herramientas/espada"))); // NUEVO: tecla 7
 
         // 2. El script que usa las herramientas
         UsarHerramienta usar = jugador.AddComponent<UsarHerramienta>();
@@ -82,6 +83,11 @@ public static class InstaladorHerramientas
 
         // El marcador de zanahorias y monedas (sustituye al texto antiguo de la escena)
         new GameObject("InterfazContadores").AddComponent<InterfazContadores>();
+
+        // NUEVO: la vida del jugador (corazones debajo del marcador) y colocar muebles a mano
+        jugador.AddComponent<Vida>();
+        new GameObject("InterfazVida").AddComponent<InterfazVida>();
+        jugador.AddComponent<ColocarMueble>();
 
         // 7. La tienda: el edificio de fuera y la sala de dentro con el vendedor
         MontarTienda.Montar(escena);

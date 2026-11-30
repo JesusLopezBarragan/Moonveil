@@ -62,6 +62,22 @@ public class Puerta : MonoBehaviour
         }
     }
 
+    // NUEVO (desmayo): sale del edificio por la puerta de salida más cercana al jugador
+    public static void SalirCerca(Vector3 posicion)
+    {
+        Puerta mejor = null;
+        foreach (Puerta puerta in FindObjectsByType<Puerta>(FindObjectsSortMode.None))
+        {
+            if (puerta.entrar) continue;
+            if (mejor == null || Vector3.Distance(puerta.transform.position, posicion) < Vector3.Distance(mejor.transform.position, posicion)) mejor = puerta;
+        }
+        if (mejor != null)
+        {
+            if (mejor.jugador == null) mejor.jugador = GameObject.FindWithTag("Player").transform;
+            mejor.Cruzar();
+        }
+    }
+
     void Cruzar()
     {
         jugadorCerca = false;

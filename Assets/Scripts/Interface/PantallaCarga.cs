@@ -15,7 +15,7 @@ public class PantallaCarga : MonoBehaviour
     private string[] consejos =
     {
         "W A S D o las flechas:\nmover al personaje",
-        "Teclas 1, 2, 3, 4, 5 y 6:\nelegir herramienta",
+        "Teclas 1 a 7:\nelegir herramienta (la 7 es la espada)",
         "Rueda del ratón:\ncambiar de herramienta",
         "Espacio o clic izquierdo:\nusar la herramienta",
         "Tecla E:\nrecoger una zanahoria madura",

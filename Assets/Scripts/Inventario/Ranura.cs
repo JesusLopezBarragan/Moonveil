@@ -10,6 +10,10 @@ public class Ranura
     // Las herramientas no se apilan: cantidad = 1.
     public Herramienta herramienta = null;
 
+    // NUEVO: si el hueco tiene muebles (comprados o fabricados), aquí va su dibujo ("sofa", "cuadro"...).
+    // Los muebles iguales sí se apilan.
+    public string mueble = "";
+
     public bool EstaVacia()
     {
         return nombre == "";

@@ -13,7 +13,7 @@ public class VentanaHerreria : MonoBehaviour
     public static bool abierta = false;
     private static VentanaHerreria instancia;
 
-    private const int FILAS = 4; // hay 4 herramientas que se pueden mejorar
+    private const int FILAS = 5; // hay 5 herramientas que se pueden mejorar (con la espada)
     private List<Herramienta> lista = new List<Herramienta>();
     private int elegido = 0;
     private int frameApertura;
@@ -175,7 +175,7 @@ public class VentanaHerreria : MonoBehaviour
         ventana = oscuro.gameObject;
 
         Image panel = AyudaUI.CrearImagen("Panel", ventana.transform, Resources.Load<Sprite>("UI/panel_liso"), 4);
-        AyudaUI.Colocar(panel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 10f), new Vector2(700f, 540f));
+        AyudaUI.Colocar(panel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 10f), new Vector2(700f, 620f));
 
         Text titulo = AyudaUI.CrearTexto("Titulo", panel.transform, "Herrería de Bruno", 26, crema);
         titulo.gameObject.AddComponent<Shadow>().effectColor = marron;
@@ -188,7 +188,7 @@ public class VentanaHerreria : MonoBehaviour
         for (int f = 0; f < FILAS; f++)
         {
             Image fondo = AyudaUI.CrearImagen("Fila" + f, panel.transform, spriteFila, 3);
-            AyudaUI.Colocar(fondo.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -96f - f * 82f), new Vector2(630f, 76f));
+            AyudaUI.Colocar(fondo.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -96f - f * 80f), new Vector2(630f, 76f));
             fondos[f] = fondo;
 
             Image icono = AyudaUI.CrearImagen("Icono", fondo.transform, null, 0);

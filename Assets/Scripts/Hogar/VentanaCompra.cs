@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 // Ventana con una lista de muebles para comprar (mueblería) o fabricar (arcón).
 //   W / S o flechas: elegir     E: comprar o fabricar     Esc: salir
-// Lo comprado o fabricado aparece en la casa del jugador (CasaJugador).
+// Lo comprado o fabricado va a la mochila; desde ella se coloca donde quieras (ColocarMueble).
 // DefaultExecutionOrder(10): su Update va después del menú de pausa (igual que el Vendedor),
 // así la pausa ve que la ventana está abierta y no se abre al pulsar Esc para cerrarla.
 [DefaultExecutionOrder(10)]
@@ -101,19 +101,19 @@ public class VentanaCompra : MonoBehaviour
             return;
         }
 
-        // 2. ¿Cabe en casa?
-        if (!CasaJugador.HayHueco(mueble))
+        // 2. NUEVO: ¿cabe en la mochila? (antes se ponía solo en casa; ahora lo colocas tú)
+        if (!Inventario.instancia.CabeMueble(mueble))
         {
-            textoMensaje.text = mueble.pared ? "No queda sitio en las paredes de tu casa." : "Tu casa está llena: no cabe nada más.";
+            textoMensaje.text = "Tu mochila está llena: haz sitio para llevártelo.";
             return;
         }
 
-        // 3. Se paga y se pone en casa
+        // 3. Se paga y va a la mochila
         if (conMadera) Inventario.instancia.Quitar("Madera", mueble.madera);
         else ControladorJuego.monedas -= mueble.precio;
-        CasaJugador.Colocar(mueble);
+        Inventario.instancia.GuardarMueble(mueble);
 
-        textoMensaje.text = conMadera ? "¡Has fabricado: " + mueble.nombre + "! Ya está en tu casa." : "¡Gracias! " + mueble.nombre + " ya está en tu casa.";
+        textoMensaje.text = (conMadera ? "¡Has fabricado: " : "¡Gracias! Te llevas: ") + mueble.nombre + ". Está en la mochila (clic derecho para colocarlo).";
         Pintar();
     }
 

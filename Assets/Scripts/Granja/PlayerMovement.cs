@@ -12,6 +12,8 @@ public class PlayerMovement : MonoBehaviour
 
     [HideInInspector] public Vector2 direccion = Vector2.down;
     [HideInInspector] public bool bloqueado = false;
+    // NUEVO: un empujón que se suma al movimiento y se va frenando (golpe de un monstruo, pasito al atacar)
+    [HideInInspector] public Vector2 empuje = Vector2.zero;
 
     private void Awake()
     {
@@ -44,7 +46,8 @@ public class PlayerMovement : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        rb.linearVelocity = inputMovimiento.normalized * velocidad;
+        rb.linearVelocity = inputMovimiento.normalized * velocidad + empuje;
+        empuje = Vector2.MoveTowards(empuje, Vector2.zero, 30f * Time.fixedDeltaTime);
     }
 
     public float Velocidad

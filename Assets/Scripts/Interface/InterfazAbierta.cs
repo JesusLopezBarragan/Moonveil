@@ -4,6 +4,6 @@ public static class InterfazAbierta
 {
     public static bool Alguna()
     {
-        return InterfazInventario.abierto || VentanaCompra.abierta || VentanaHerreria.abierta || CajaDialogo.abierta || Vendedor.conversacionAbierta;
+        return InterfazInventario.abierto || VentanaCompra.abierta || VentanaHerreria.abierta || ColocarMueble.activo || CajaDialogo.abierta || Vendedor.conversacionAbierta;
     }
 }
