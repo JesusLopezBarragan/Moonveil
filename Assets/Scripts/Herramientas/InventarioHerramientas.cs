@@ -3,7 +3,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Guarda las herramientas del jugador y cuál tiene seleccionada.
+<<<<<<< Updated upstream
 // Se cambia con las teclas 1-6 o con la rueda del ratón.
+=======
+// Se cambia con las teclas 1-5 o con la rueda del ratón.
+// NUEVO: un hueco de la lista puede ser null (la herramienta está en la mochila).
+>>>>>>> Stashed changes
 public class InventarioHerramientas : MonoBehaviour
 {
     public List<Herramienta> herramientas = new List<Herramienta>();
@@ -48,8 +53,24 @@ public class InventarioHerramientas : MonoBehaviour
         seleccionada = indice;
     }
 
+    // Puede devolver null: el hueco elegido de la barra está vacío (su herramienta se movió a la mochila)
     public Herramienta HerramientaActual()
     {
         return herramientas[seleccionada];
+    }
+
+    // NUEVO (herrería): todas las herramientas del jugador, estén en la barra o en la mochila
+    public List<Herramienta> Todas()
+    {
+        List<Herramienta> lista = new List<Herramienta>();
+        foreach (Herramienta herramienta in herramientas)
+        {
+            if (herramienta != null) lista.Add(herramienta);
+        }
+        foreach (Ranura ranura in Inventario.instancia.ranuras)
+        {
+            if (ranura.herramienta != null) lista.Add(ranura.herramienta);
+        }
+        return lista;
     }
 }

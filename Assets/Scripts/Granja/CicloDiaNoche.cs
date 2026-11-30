@@ -46,6 +46,15 @@ public class CicloDiaNoche : MonoBehaviour
         ActualizarReloj();
     }
 
+    // NUEVO (cargar partida): pone la hora y el día guardados
+    public void PonerHora(float nuevaHora, int nuevoDia)
+    {
+        hora = nuevaHora;
+        dia = Mathf.Max(1, nuevoDia);
+        ActualizarLuz();
+        ActualizarReloj();
+    }
+
     private void Update()
     {
         // Avanzar la hora (24 horas repartidas en segundosPorDia segundos reales).

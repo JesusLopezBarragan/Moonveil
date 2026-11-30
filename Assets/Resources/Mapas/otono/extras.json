@@ -1,0 +1,993 @@
+{
+ "extras": [
+  {
+   "tipo": "Arce",
+   "x": 39.49,
+   "y": 65.15
+  },
+  {
+   "tipo": "Arce",
+   "x": 56.41,
+   "y": 62.32
+  },
+  {
+   "tipo": "Arce",
+   "x": 42.38,
+   "y": 27.2
+  },
+  {
+   "tipo": "Arce",
+   "x": 81.46,
+   "y": 60.29
+  },
+  {
+   "tipo": "Arce",
+   "x": 52.58,
+   "y": 61.21
+  },
+  {
+   "tipo": "Arce",
+   "x": 34.4,
+   "y": 64.21
+  },
+  {
+   "tipo": "Arce",
+   "x": 46.54,
+   "y": 18.2
+  },
+  {
+   "tipo": "Arce",
+   "x": 3.51,
+   "y": 30.15
+  },
+  {
+   "tipo": "Arce",
+   "x": 30.65,
+   "y": 24.25
+  },
+  {
+   "tipo": "Arce",
+   "x": 85.35,
+   "y": 52.23
+  },
+  {
+   "tipo": "Arce",
+   "x": 31.57,
+   "y": 32.24
+  },
+  {
+   "tipo": "Arce",
+   "x": 10.6,
+   "y": 31.33
+  },
+  {
+   "tipo": "Arce",
+   "x": 85.63,
+   "y": 54.24
+  },
+  {
+   "tipo": "Arce",
+   "x": 2.63,
+   "y": 32.3
+  },
+  {
+   "tipo": "Arce",
+   "x": 82.62,
+   "y": 67.24
+  },
+  {
+   "tipo": "Arce",
+   "x": 70.5,
+   "y": 53.3
+  },
+  {
+   "tipo": "Arce",
+   "x": 84.58,
+   "y": 66.24
+  },
+  {
+   "tipo": "Arce",
+   "x": 59.53,
+   "y": 19.25
+  },
+  {
+   "tipo": "Arce",
+   "x": 44.4,
+   "y": 8.16
+  },
+  {
+   "tipo": "Arce",
+   "x": 55.53,
+   "y": 18.3
+  },
+  {
+   "tipo": "Arce",
+   "x": 6.6,
+   "y": 28.19
+  },
+  {
+   "tipo": "Arce",
+   "x": 45.48,
+   "y": 15.16
+  },
+  {
+   "tipo": "Arce",
+   "x": 52.63,
+   "y": 50.33
+  },
+  {
+   "tipo": "Arce",
+   "x": 51.57,
+   "y": 10.27
+  },
+  {
+   "tipo": "Arce",
+   "x": 59.61,
+   "y": 6.35
+  },
+  {
+   "tipo": "Arce",
+   "x": 40.4,
+   "y": 40.28
+  },
+  {
+   "tipo": "Arce",
+   "x": 66.45,
+   "y": 47.19
+  },
+  {
+   "tipo": "Arce",
+   "x": 8.5,
+   "y": 39.2
+  },
+  {
+   "tipo": "Arce",
+   "x": 44.38,
+   "y": 18.33
+  },
+  {
+   "tipo": "Arce",
+   "x": 41.56,
+   "y": 8.22
+  },
+  {
+   "tipo": "Arce",
+   "x": 16.58,
+   "y": 31.25
+  },
+  {
+   "tipo": "Arce",
+   "x": 64.48,
+   "y": 32.17
+  },
+  {
+   "tipo": "Arce",
+   "x": 51.65,
+   "y": 24.2
+  },
+  {
+   "tipo": "Arce",
+   "x": 52.46,
+   "y": 26.19
+  },
+  {
+   "tipo": "Arce",
+   "x": 58.42,
+   "y": 30.26
+  },
+  {
+   "tipo": "Arce",
+   "x": 78.36,
+   "y": 61.34
+  },
+  {
+   "tipo": "Arce",
+   "x": 43.59,
+   "y": 22.26
+  },
+  {
+   "tipo": "Arce",
+   "x": 34.58,
+   "y": 3.33
+  },
+  {
+   "tipo": "Arce",
+   "x": 19.56,
+   "y": 41.29
+  },
+  {
+   "tipo": "Arce",
+   "x": 54.4,
+   "y": 64.25
+  },
+  {
+   "tipo": "Arce",
+   "x": 14.62,
+   "y": 67.19
+  },
+  {
+   "tipo": "Arce",
+   "x": 78.51,
+   "y": 66.2
+  },
+  {
+   "tipo": "Arce",
+   "x": 39.42,
+   "y": 30.22
+  },
+  {
+   "tipo": "Arce",
+   "x": 53.43,
+   "y": 15.21
+  },
+  {
+   "tipo": "Arce",
+   "x": 15.53,
+   "y": 40.21
+  },
+  {
+   "tipo": "Arce",
+   "x": 56.45,
+   "y": 23.32
+  },
+  {
+   "tipo": "Arce",
+   "x": 44.46,
+   "y": 31.27
+  },
+  {
+   "tipo": "Arce",
+   "x": 83.45,
+   "y": 62.22
+  },
+  {
+   "tipo": "Arce",
+   "x": 70.47,
+   "y": 50.18
+  },
+  {
+   "tipo": "Arce",
+   "x": 46.37,
+   "y": 24.35
+  },
+  {
+   "tipo": "Arce",
+   "x": 91.45,
+   "y": 47.23
+  },
+  {
+   "tipo": "Arce",
+   "x": 68.64,
+   "y": 31.28
+  },
+  {
+   "tipo": "Arce",
+   "x": 41.63,
+   "y": 25.21
+  },
+  {
+   "tipo": "Arce",
+   "x": 60.47,
+   "y": 17.18
+  },
+  {
+   "tipo": "Arce",
+   "x": 8.52,
+   "y": 60.19
+  },
+  {
+   "tipo": "Roble",
+   "x": 53.45,
+   "y": 48.31
+  },
+  {
+   "tipo": "Roble",
+   "x": 19.62,
+   "y": 37.22
+  },
+  {
+   "tipo": "Roble",
+   "x": 85.38,
+   "y": 60.3
+  },
+  {
+   "tipo": "Roble",
+   "x": 80.59,
+   "y": 62.25
+  },
+  {
+   "tipo": "Roble",
+   "x": 89.53,
+   "y": 57.15
+  },
+  {
+   "tipo": "Roble",
+   "x": 34.61,
+   "y": 41.33
+  },
+  {
+   "tipo": "Roble",
+   "x": 73.55,
+   "y": 57.29
+  },
+  {
+   "tipo": "Roble",
+   "x": 38.57,
+   "y": 4.32
+  },
+  {
+   "tipo": "Roble",
+   "x": 82.38,
+   "y": 54.17
+  },
+  {
+   "tipo": "Roble",
+   "x": 40.39,
+   "y": 22.22
+  },
+  {
+   "tipo": "Roble",
+   "x": 58.37,
+   "y": 32.32
+  },
+  {
+   "tipo": "Roble",
+   "x": 59.47,
+   "y": 26.23
+  },
+  {
+   "tipo": "Roble",
+   "x": 34.55,
+   "y": 20.34
+  },
+  {
+   "tipo": "Roble",
+   "x": 55.36,
+   "y": 14.32
+  },
+  {
+   "tipo": "Roble",
+   "x": 34.38,
+   "y": 37.2
+  },
+  {
+   "tipo": "Roble",
+   "x": 88.53,
+   "y": 61.34
+  },
+  {
+   "tipo": "Roble",
+   "x": 33.57,
+   "y": 52.26
+  },
+  {
+   "tipo": "Roble",
+   "x": 90.54,
+   "y": 44.2
+  },
+  {
+   "tipo": "Roble",
+   "x": 56.55,
+   "y": 32.2
+  },
+  {
+   "tipo": "Roble",
+   "x": 71.64,
+   "y": 66.29
+  },
+  {
+   "tipo": "Roble",
+   "x": 33.46,
+   "y": 5.16
+  },
+  {
+   "tipo": "Roble",
+   "x": 18.44,
+   "y": 32.3
+  },
+  {
+   "tipo": "Roble",
+   "x": 3.52,
+   "y": 23.26
+  },
+  {
+   "tipo": "Roble",
+   "x": 86.43,
+   "y": 32.25
+  },
+  {
+   "tipo": "Roble",
+   "x": 88.5,
+   "y": 31.21
+  },
+  {
+   "tipo": "Roble",
+   "x": 26.57,
+   "y": 62.32
+  },
+  {
+   "tipo": "Roble",
+   "x": 52.54,
+   "y": 32.25
+  },
+  {
+   "tipo": "Roble",
+   "x": 36.49,
+   "y": 20.21
+  },
+  {
+   "tipo": "Roble",
+   "x": 52.58,
+   "y": 13.22
+  },
+  {
+   "tipo": "Roble",
+   "x": 43.59,
+   "y": 14.27
+  },
+  {
+   "tipo": "Manzano",
+   "x": 53.44,
+   "y": 28.25
+  },
+  {
+   "tipo": "Manzano",
+   "x": 61.54,
+   "y": 32.21
+  },
+  {
+   "tipo": "Manzano",
+   "x": 51.51,
+   "y": 4.25
+  },
+  {
+   "tipo": "Manzano",
+   "x": 88.55,
+   "y": 66.27
+  },
+  {
+   "tipo": "Manzano",
+   "x": 75.48,
+   "y": 62.34
+  },
+  {
+   "tipo": "Manzano",
+   "x": 13.39,
+   "y": 40.27
+  },
+  {
+   "tipo": "Manzano",
+   "x": 76.43,
+   "y": 66.2
+  },
+  {
+   "tipo": "Manzano",
+   "x": 40.57,
+   "y": 32.31
+  },
+  {
+   "tipo": "Manzano",
+   "x": 5.36,
+   "y": 65.34
+  },
+  {
+   "tipo": "Manzano",
+   "x": 29.48,
+   "y": 22.16
+  },
+  {
+   "tipo": "Manzano",
+   "x": 31.38,
+   "y": 22.34
+  },
+  {
+   "tipo": "Manzano",
+   "x": 35.6,
+   "y": 51.28
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 66.64,
+   "y": 49.21
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 37.56,
+   "y": 27.17
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 3.54,
+   "y": 6.26
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 64.53,
+   "y": 44.21
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 77.43,
+   "y": 63.3
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 73.43,
+   "y": 49.26
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 61.64,
+   "y": 66.26
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 11.44,
+   "y": 67.33
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 44.36,
+   "y": 26.21
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 57.45,
+   "y": 5.34
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 39.48,
+   "y": 25.23
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 85.6,
+   "y": 68.32
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 14.43,
+   "y": 31.15
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 38.4,
+   "y": 19.33
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 25.44,
+   "y": 66.29
+  },
+  {
+   "tipo": "Calabaza",
+   "x": 36.52,
+   "y": 32.16
+  },
+  {
+   "tipo": "Fardo",
+   "x": 31.61,
+   "y": 46.22
+  },
+  {
+   "tipo": "Fardo",
+   "x": 3.65,
+   "y": 40.25
+  },
+  {
+   "tipo": "Fardo",
+   "x": 6.48,
+   "y": 32.25
+  },
+  {
+   "tipo": "Fardo",
+   "x": 74.4,
+   "y": 54.26
+  },
+  {
+   "tipo": "Fardo",
+   "x": 38.48,
+   "y": 8.25
+  },
+  {
+   "tipo": "Fardo",
+   "x": 86.35,
+   "y": 42.32
+  },
+  {
+   "tipo": "Fardo",
+   "x": 56.63,
+   "y": 25.21
+  },
+  {
+   "tipo": "Fardo",
+   "x": 35.58,
+   "y": 27.23
+  },
+  {
+   "tipo": "Setas",
+   "x": 89.52,
+   "y": 37.2
+  },
+  {
+   "tipo": "Setas",
+   "x": 31.44,
+   "y": 20.23
+  },
+  {
+   "tipo": "Setas",
+   "x": 35.39,
+   "y": 68.15
+  },
+  {
+   "tipo": "Setas",
+   "x": 90.45,
+   "y": 51.29
+  },
+  {
+   "tipo": "Setas",
+   "x": 68.58,
+   "y": 52.25
+  },
+  {
+   "tipo": "Setas",
+   "x": 9.49,
+   "y": 28.27
+  },
+  {
+   "tipo": "Setas",
+   "x": 89.45,
+   "y": 42.33
+  },
+  {
+   "tipo": "Setas",
+   "x": 64.48,
+   "y": 48.26
+  },
+  {
+   "tipo": "Setas",
+   "x": 73.52,
+   "y": 46.32
+  },
+  {
+   "tipo": "Setas",
+   "x": 91.36,
+   "y": 32.33
+  },
+  {
+   "tipo": "Setas",
+   "x": 89.36,
+   "y": 47.15
+  },
+  {
+   "tipo": "Setas",
+   "x": 6.52,
+   "y": 30.34
+  },
+  {
+   "tipo": "Setas",
+   "x": 13.5,
+   "y": 38.27
+  },
+  {
+   "tipo": "Setas",
+   "x": 89.35,
+   "y": 49.35
+  }
+ ],
+ "fiesta": [
+  {
+   "dibujo": "caldero",
+   "x": 49.5,
+   "y": 42,
+   "efecto": "parpadeo",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 56.7,
+   "y": 46.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 60.3,
+   "y": 46.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 42.2,
+   "y": 57.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 45.8,
+   "y": 57.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 51.7,
+   "y": 53.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 55.3,
+   "y": 53.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 80.2,
+   "y": 43.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 83.8,
+   "y": 43.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 38.7,
+   "y": 46.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 42.3,
+   "y": 46.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 57.7,
+   "y": 36.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 61.3,
+   "y": 36.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 34.7,
+   "y": 55.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 38.3,
+   "y": 55.65,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 4.5,
+   "y": 4.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 57.5,
+   "y": 15.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 9.5,
+   "y": 65.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 54.5,
+   "y": 5.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 6.5,
+   "y": 60.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 66.5,
+   "y": 31.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 36.5,
+   "y": 4.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 87.5,
+   "y": 58.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 77.5,
+   "y": 38.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "calabaza_halloween",
+   "x": 17.5,
+   "y": 37.2,
+   "efecto": "parpadeo",
+   "solido": false,
+   "encima": false
+  },
+  {
+   "dibujo": "cruz",
+   "x": 33.59,
+   "y": 22.3,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "lapida",
+   "x": 34.81,
+   "y": 22.3,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "lapida",
+   "x": 36,
+   "y": 22.3,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "cruz",
+   "x": 37.22,
+   "y": 22.3,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "lapida",
+   "x": 33.56,
+   "y": 23.7,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "lapida",
+   "x": 34.84,
+   "y": 23.7,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "cruz",
+   "x": 36.09,
+   "y": 23.7,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "lapida",
+   "x": 37.26,
+   "y": 23.7,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "fantasma",
+   "x": 36.38,
+   "y": 24.73,
+   "efecto": "flotar",
+   "solido": false,
+   "encima": true
+  },
+  {
+   "dibujo": "fantasma",
+   "x": 36.38,
+   "y": 24.34,
+   "efecto": "flotar",
+   "solido": false,
+   "encima": true
+  },
+  {
+   "dibujo": "fantasma",
+   "x": 36.96,
+   "y": 23.6,
+   "efecto": "flotar",
+   "solido": false,
+   "encima": true
+  },
+  {
+   "dibujo": "fantasma",
+   "x": 58.94,
+   "y": 13.32,
+   "efecto": "flotar",
+   "solido": false,
+   "encima": true
+  },
+  {
+   "dibujo": "fantasma",
+   "x": 45.99,
+   "y": 4.68,
+   "efecto": "flotar",
+   "solido": false,
+   "encima": true
+  },
+  {
+   "dibujo": "fantasma",
+   "x": 79.36,
+   "y": 67.93,
+   "efecto": "flotar",
+   "solido": false,
+   "encima": true
+  }
+ ]
+}

@@ -25,6 +25,16 @@ public class PlayerAnimacion : MonoBehaviour
         spritesActuales = spritesAbajo;
     }
 
+    // NUEVO: cambia los dibujos del personaje (lo usa el instalador con el personaje elegido en el menú)
+    public void CambiarSprites(Sprite[] abajo, Sprite[] arriba, Sprite[] lado)
+    {
+        spritesAbajo = abajo;
+        spritesArriba = arriba;
+        spritesLado = lado;
+        spritesActuales = spritesAbajo;
+        sr.sprite = spritesAbajo[0];
+    }
+
     private void Update()
     {
         Vector2 vel = rb.linearVelocity;

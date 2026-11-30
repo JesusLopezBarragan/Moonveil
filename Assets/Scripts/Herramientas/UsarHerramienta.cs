@@ -52,6 +52,7 @@ public class UsarHerramienta : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return; // el juego está en pausa: no se hace nada
+        if (Banco.sentado || InterfazAbierta.Alguna()) return; // sentado en un banco o con una ventana abierta
 
         // La caña no se usa sobre una casilla (de eso se encarga ZonaPesca con la tecla E),
         // así que con ella en la mano se esconde el selector y no hacen nada Espacio ni el clic
@@ -75,7 +76,8 @@ public class UsarHerramienta : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) pulsado = true;
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) pulsado = true;
 
-        if (pulsado && !usando && !InterfazInventario.abierto) // con la mochila abierta no se usan herramientas
+        // con la mochila abierta no se usan herramientas, y un hueco vacío de la barra no hace nada
+        if (pulsado && !usando && !InterfazInventario.abierto && inventario.HerramientaActual() != null)
         {
             StartCoroutine(Usar(casilla));
         }
@@ -96,7 +98,10 @@ public class UsarHerramienta : MonoBehaviour
     // ¿Tendría efecto usar la herramienta actual en esta casilla?
     bool PuedeUsar(Vector3Int casilla)
     {
-        switch (inventario.HerramientaActual().tipo)
+        Herramienta actual = inventario.HerramientaActual();
+        if (actual == null) return false; // hueco vacío en la barra
+
+        switch (actual.tipo)
         {
             case TipoHerramienta.Azada:
                 return EsCesped(casilla) && !HayObstaculo(casilla);
@@ -126,16 +131,16 @@ public class UsarHerramienta : MonoBehaviour
         // Al terminar el golpe aplicamos el efecto (solo si se podía)
         if (sePuede)
         {
-            Aplicar(herramienta.tipo, casilla);
+            Aplicar(herramienta, casilla);
         }
 
         movimiento.bloqueado = false;
         usando = false;
     }
 
-    void Aplicar(TipoHerramienta tipo, Vector3Int casilla)
+    void Aplicar(Herramienta herramienta, Vector3Int casilla)
     {
-        switch (tipo)
+        switch (herramienta.tipo)
         {
             case TipoHerramienta.Azada:
                 suelo.SetTile(casilla, tileTierra);
@@ -148,11 +153,11 @@ public class UsarHerramienta : MonoBehaviour
                 break;
 
             case TipoHerramienta.Pico:
-                BuscarRompible(casilla, TipoHerramienta.Pico).Golpear();
+                BuscarRompible(casilla, TipoHerramienta.Pico).Golpear(herramienta); // NUEVO: la herramienta dice la fuerza y la suerte
                 break;
 
             case TipoHerramienta.Hacha:
-                BuscarRompible(casilla, TipoHerramienta.Hacha).Golpear();
+                BuscarRompible(casilla, TipoHerramienta.Hacha).Golpear(herramienta);
                 break;
 
             case TipoHerramienta.Semillas:
@@ -273,7 +278,7 @@ public class UsarHerramienta : MonoBehaviour
 
         // Si mira hacia arriba la herramienta va detrás del jugador; si no, delante
         if (dir.y > 0) herramientaEnMano.sortingOrder = srJugador.sortingOrder - 1;
-        else herramientaEnMano.sortingOrder = srJugador.sortingOrder + 1;
+        else herramientaEnMano.sortingOrder = srJugador.sortingOrder + 10; // +10: delante también de las capas del personaje diseñado
 
         // Ángulos de inicio y fin del giro (en grados)
         float anguloInicio = 45f;
@@ -298,10 +303,12 @@ public class UsarHerramienta : MonoBehaviour
         Vector3 posicionMano = new Vector3(lado, 0.55f, 0f);
 
         float tiempo = 0f;
-        while (tiempo < tiempoUso)
+        // NUEVO: cuanto mejor es la herramienta, menos dura el golpe (ver Mejoras)
+        float duracion = Mejoras.tiempoGolpe[herramienta.nivel];
+        while (tiempo < duracion)
         {
             tiempo += Time.deltaTime;
-            float t = tiempo / tiempoUso; // va de 0 a 1
+            float t = tiempo / duracion; // va de 0 a 1
 
             float angulo = Mathf.Lerp(anguloInicio, anguloFin, t);
             herramientaEnMano.transform.localRotation = Quaternion.Euler(0f, 0f, angulo);

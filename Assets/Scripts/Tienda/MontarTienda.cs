@@ -8,13 +8,17 @@ using UnityEngine.SceneManagement;
 // Al cruzar la puerta, el jugador se teletransporta de un sitio al otro.
 public static class MontarTienda
 {
-    static Vector3 baseEdificio = new Vector3(36.5f, 37f, 0f);  // centro de abajo del edificio
+    static Vector3 baseOriginal = new Vector3(36.5f, 37f, 0f);  // centro de abajo del edificio en el mapa original
+    static Vector3 baseEdificio;                                 // donde va de verdad (cambia si el mapa está dado la vuelta)
     static Vector3 centroSala = new Vector3(200f, 0f, 0f);      // centro de la sala de dentro
 
     public static void Montar(Scene escena)
     {
+        // Mapas.Mover refleja la posición si el mapa elegido está dado la vuelta
+        baseEdificio = Mapas.Mover(baseOriginal);
+
         // Quitamos los árboles, rocas y flores que había donde va el edificio
-        LimpiarZona(escena, new Vector2(33f, 36.6f), new Vector2(39.9f, 43.6f));
+        LimpiarZona(escena, Mapas.Mover(new Vector3(33f, 36.6f, 0f)), Mapas.Mover(new Vector3(39.9f, 43.6f, 0f)));
 
         CrearFuera();
         CrearDentro();
@@ -121,8 +125,12 @@ public static class MontarTienda
     }
 
     // Borra los objetos del mapa (árboles, flores, rocas...) que estén dentro de un rectángulo
-    public static void LimpiarZona(Scene escena, Vector2 minimo, Vector2 maximo)
+    public static void LimpiarZona(Scene escena, Vector2 esquina1, Vector2 esquina2)
     {
+        // Con el mapa dado la vuelta las esquinas se cruzan: nos quedamos con el mínimo y el máximo
+        Vector2 minimo = Vector2.Min(esquina1, esquina2);
+        Vector2 maximo = Vector2.Max(esquina1, esquina2);
+
         foreach (GameObject raiz in escena.GetRootGameObjects())
         {
             foreach (SpriteRenderer sr in raiz.GetComponentsInChildren<SpriteRenderer>())

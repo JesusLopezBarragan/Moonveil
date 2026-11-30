@@ -99,3 +99,9 @@
     margin-top: 12px;
     background-color: rgba(25, 30, 65, 0.95);
 }
+
+
+/* NUEVO: el subtítulo se pone verde cuando se ha guardado la partida */
+.pause-subtitle--guardado {
+    color: rgb(140, 230, 160);
+}

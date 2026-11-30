@@ -14,7 +14,11 @@ public class InterfazAyuda : MonoBehaviour
         "E:  pescar (con la caña, mirando al agua)\n" +
         "E:  entrar en la tienda y hablar con el vendedor\n" +
         "E:  entrar en la mina y bajar de nivel\n" +
-        "I o Tab:  abrir la mochila\n" +
+        "E:  sentarse en un banco y entrar en tu casa\n" +
+        "E:  hablar con los vecinos del pueblo\n" +
+        "E:  arcón de casa (muebles con madera) y mueblería\n" +
+        "E:  herrería (mejorar herramientas con minerales)\n" +
+        "I o Tab:  abrir la mochila (clic para mover cosas)\n" +
         "P:  abrir y cerrar esta ayuda";
 
     private GameObject panel;
@@ -27,7 +31,7 @@ public class InterfazAyuda : MonoBehaviour
 
         // Panel de madera en el centro de la pantalla
         Image fondo = AyudaUI.CrearImagen("PanelAyuda", canvas, Resources.Load<Sprite>("UI/panel_liso"), 4);
-        AyudaUI.Colocar(fondo.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(560f, 450f));
+        AyudaUI.Colocar(fondo.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(560f, 540f));
         panel = fondo.gameObject;
 
         Text titulo = AyudaUI.CrearTexto("Titulo", panel.transform, "Controles", 30, crema);
@@ -37,7 +41,7 @@ public class InterfazAyuda : MonoBehaviour
         Text texto = AyudaUI.CrearTexto("Texto", panel.transform, controles, 20, crema);
         texto.alignment = TextAnchor.MiddleCenter;
         texto.lineSpacing = 1.3f;
-        AyudaUI.Colocar(texto.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -20f), new Vector2(480f, 330f));
+        AyudaUI.Colocar(texto.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -20f), new Vector2(480f, 420f));
 
         panel.SetActive(false); // empieza cerrado
     }

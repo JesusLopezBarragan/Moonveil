@@ -33,6 +33,7 @@ public class PauseMenuController : MonoBehaviour
     private VisualElement vistaPausa;
     private Label etiquetaNombre;
     private Button botonContinuar;
+    private Label subtitulo; // NUEVO: dice "Partida guardada" al guardar
     private SpriteRenderer spriteJugador;
     private bool estaPausado;
     private bool enConfiguracion;
@@ -65,6 +66,8 @@ public class PauseMenuController : MonoBehaviour
         botonContinuar = arbolMenuPausa.Q<Button>("btn-resume");
         Button botonConfiguracion = arbolMenuPausa.Q<Button>("btn-pause-settings");
         Button botonSalir = arbolMenuPausa.Q<Button>("btn-main-menu");
+        Button botonGuardar = arbolMenuPausa.Q<Button>("btn-save");
+        subtitulo = arbolMenuPausa.Q<Label>("pause-subtitle");
 
         if (superposicionPausa == null || vistaPausa == null ||
             etiquetaNombre == null || botonContinuar == null ||
@@ -84,6 +87,16 @@ public class PauseMenuController : MonoBehaviour
         botonContinuar.clicked += reanudarJuego;
         botonConfiguracion.clicked += mostrarConfiguracion;
         botonSalir.clicked += volverAlMenuPrincipal;
+        if (botonGuardar != null) botonGuardar.clicked += guardarPartida;
+    }
+
+    // NUEVO: guarda la partida y lo dice en el subtítulo del menú de pausa
+    private void guardarPartida()
+    {
+        bool bien = Partida.Guardar();
+        if (subtitulo == null) return;
+        subtitulo.text = bien ? "Partida guardada (" + System.DateTime.Now.ToString("HH:mm") + ")" : "No se ha podido guardar la partida";
+        subtitulo.EnableInClassList("pause-subtitle--guardado", bien);
     }
 
     private void OnEnable()
@@ -99,7 +112,7 @@ public class PauseMenuController : MonoBehaviour
     private void Update()
     {
         // Si se está hablando con el vendedor, Esc solo cierra la conversación (no pausa)
-        if (Vendedor.conversacionAbierta) return;
+        if (Vendedor.conversacionAbierta || VentanaCompra.abierta || VentanaHerreria.abierta || CajaDialogo.abierta) return;
 
         if (accionPausa != null && accionPausa.WasPressedThisFrame())
         {
@@ -181,6 +194,11 @@ public class PauseMenuController : MonoBehaviour
         vistaPausa.style.position = Position.Absolute;
         superposicionPausa.style.display = DisplayStyle.Flex;
         enConfiguracion = false;
+        if (subtitulo != null)
+        {
+            subtitulo.text = "Tu aventura te espera bajo la luna.";
+            subtitulo.RemoveFromClassList("pause-subtitle--guardado");
+        }
         botonContinuar.Focus();
         centrarVentanaPausa();
     }
@@ -294,6 +312,14 @@ public class PauseMenuController : MonoBehaviour
                 aplicarFps(nuevoIndice);
             }
         });
+
+        // NUEVO: tamaño de la interfaz (barra de herramientas y marcador). Se ve el cambio al momento.
+        Slider controlEscala = vistaConfiguracion.Q<Slider>("slider-ui-scale");
+        if (controlEscala != null)
+        {
+            controlEscala.SetValueWithoutNotify(EscalaInterfaz.Valor);
+            controlEscala.RegisterValueChangedCallback(evt => EscalaInterfaz.Guardar(evt.newValue));
+        }
     }
 
     private void aplicarVolumen(float volumen)

@@ -1,0 +1,894 @@
+{
+ "extras": [
+  {
+   "tipo": "Roca",
+   "x": 56.43,
+   "y": 8.19
+  },
+  {
+   "tipo": "Roca",
+   "x": 18.36,
+   "y": 38.22
+  },
+  {
+   "tipo": "Roca",
+   "x": 38.49,
+   "y": 24.16
+  },
+  {
+   "tipo": "Roca",
+   "x": 16.59,
+   "y": 65.22
+  },
+  {
+   "tipo": "Roca",
+   "x": 55.59,
+   "y": 19.23
+  },
+  {
+   "tipo": "Roca",
+   "x": 55.44,
+   "y": 40.17
+  },
+  {
+   "tipo": "Roca",
+   "x": 63.64,
+   "y": 19.21
+  },
+  {
+   "tipo": "Roca",
+   "x": 33.41,
+   "y": 45.24
+  },
+  {
+   "tipo": "Roca",
+   "x": 53.46,
+   "y": 27.22
+  },
+  {
+   "tipo": "Roca",
+   "x": 89.48,
+   "y": 29.2
+  },
+  {
+   "tipo": "Roca",
+   "x": 58.46,
+   "y": 32.26
+  },
+  {
+   "tipo": "Roca",
+   "x": 59.48,
+   "y": 21.3
+  },
+  {
+   "tipo": "Roca",
+   "x": 37.57,
+   "y": 26.28
+  },
+  {
+   "tipo": "Roca",
+   "x": 41.49,
+   "y": 16.29
+  },
+  {
+   "tipo": "Roca",
+   "x": 83.5,
+   "y": 67.34
+  },
+  {
+   "tipo": "Roca",
+   "x": 35.42,
+   "y": 17.16
+  },
+  {
+   "tipo": "Roca",
+   "x": 53.53,
+   "y": 19.35
+  },
+  {
+   "tipo": "Roca",
+   "x": 84.5,
+   "y": 32.19
+  },
+  {
+   "tipo": "Roca",
+   "x": 51.52,
+   "y": 25.29
+  },
+  {
+   "tipo": "Roca",
+   "x": 60.53,
+   "y": 64.23
+  },
+  {
+   "tipo": "Roca",
+   "x": 42.54,
+   "y": 14.19
+  },
+  {
+   "tipo": "Roca",
+   "x": 36.39,
+   "y": 15.33
+  },
+  {
+   "tipo": "Roca",
+   "x": 92.49,
+   "y": 5.33
+  },
+  {
+   "tipo": "Roca",
+   "x": 43.63,
+   "y": 62.28
+  },
+  {
+   "tipo": "Roca",
+   "x": 31.56,
+   "y": 31.15
+  },
+  {
+   "tipo": "Roca",
+   "x": 55.53,
+   "y": 66.2
+  },
+  {
+   "tipo": "Roca",
+   "x": 5.41,
+   "y": 51.33
+  },
+  {
+   "tipo": "Roca",
+   "x": 35.51,
+   "y": 8.24
+  },
+  {
+   "tipo": "Roca",
+   "x": 61.43,
+   "y": 3.26
+  },
+  {
+   "tipo": "Roca",
+   "x": 51.61,
+   "y": 13.21
+  },
+  {
+   "tipo": "Roca",
+   "x": 91.58,
+   "y": 32.17
+  },
+  {
+   "tipo": "Roca",
+   "x": 11.42,
+   "y": 66.32
+  },
+  {
+   "tipo": "Roca",
+   "x": 14.55,
+   "y": 51.2
+  },
+  {
+   "tipo": "Roca",
+   "x": 24.37,
+   "y": 66.24
+  },
+  {
+   "tipo": "Roca",
+   "x": 36.54,
+   "y": 11.2
+  },
+  {
+   "tipo": "Roca",
+   "x": 66.58,
+   "y": 22.27
+  },
+  {
+   "tipo": "Roca",
+   "x": 78.43,
+   "y": 30.29
+  },
+  {
+   "tipo": "Roca",
+   "x": 62.56,
+   "y": 5.18
+  },
+  {
+   "tipo": "Roca",
+   "x": 58.59,
+   "y": 24.34
+  },
+  {
+   "tipo": "Roca",
+   "x": 7.39,
+   "y": 43.17
+  },
+  {
+   "tipo": "Roca",
+   "x": 10.5,
+   "y": 57.29
+  },
+  {
+   "tipo": "Roca",
+   "x": 80.51,
+   "y": 30.25
+  },
+  {
+   "tipo": "Roca",
+   "x": 37.62,
+   "y": 6.23
+  },
+  {
+   "tipo": "Roca",
+   "x": 68.42,
+   "y": 46.2
+  },
+  {
+   "tipo": "Roca",
+   "x": 50.56,
+   "y": 19.22
+  },
+  {
+   "tipo": "Roca",
+   "x": 7.64,
+   "y": 32.23
+  },
+  {
+   "tipo": "Roca",
+   "x": 41.57,
+   "y": 5.16
+  },
+  {
+   "tipo": "Roca",
+   "x": 87.59,
+   "y": 28.32
+  },
+  {
+   "tipo": "Roca",
+   "x": 57.46,
+   "y": 21.29
+  },
+  {
+   "tipo": "Roca",
+   "x": 27.53,
+   "y": 68.29
+  },
+  {
+   "tipo": "Roca",
+   "x": 20.4,
+   "y": 42.22
+  },
+  {
+   "tipo": "Roca",
+   "x": 42.58,
+   "y": 48.21
+  },
+  {
+   "tipo": "Roca",
+   "x": 75.36,
+   "y": 32.32
+  },
+  {
+   "tipo": "Roca",
+   "x": 70.48,
+   "y": 66.15
+  },
+  {
+   "tipo": "Roca",
+   "x": 22.62,
+   "y": 46.28
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 82.49,
+   "y": 28.28
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 40.49,
+   "y": 28.31
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 20.63,
+   "y": 46.35
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 29.42,
+   "y": 47.17
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 14.56,
+   "y": 53.26
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 29.38,
+   "y": 37.15
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 77.59,
+   "y": 39.31
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 6.51,
+   "y": 49.29
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 25.63,
+   "y": 50.32
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 85.59,
+   "y": 30.19
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 57.52,
+   "y": 4.24
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 15.6,
+   "y": 62.27
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 62.44,
+   "y": 28.2
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 60.61,
+   "y": 42.21
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 81.36,
+   "y": 66.19
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 78.56,
+   "y": 23.34
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 41.36,
+   "y": 64.32
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 18.4,
+   "y": 54.34
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 34.35,
+   "y": 66.2
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 25.47,
+   "y": 53.17
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 14.5,
+   "y": 59.19
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 51.51,
+   "y": 23.16
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 50.38,
+   "y": 16.17
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 49.45,
+   "y": 24.34
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 44.44,
+   "y": 32.26
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 85.61,
+   "y": 62.23
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 18.65,
+   "y": 61.3
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 5.58,
+   "y": 32.18
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 55.61,
+   "y": 32.3
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 64.6,
+   "y": 60.29
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 63.4,
+   "y": 22.21
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 53.5,
+   "y": 22.23
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 43.46,
+   "y": 11.21
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 33.38,
+   "y": 32.28
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 8.54,
+   "y": 62.31
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 60.37,
+   "y": 50.25
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 32.61,
+   "y": 50.31
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 51.55,
+   "y": 5.28
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 10.5,
+   "y": 53.18
+  },
+  {
+   "tipo": "RocaGrande",
+   "x": 5.37,
+   "y": 46.19
+  },
+  {
+   "tipo": "Pino",
+   "x": 9.39,
+   "y": 42.24
+  },
+  {
+   "tipo": "Pino",
+   "x": 62.4,
+   "y": 51.18
+  },
+  {
+   "tipo": "Pino",
+   "x": 37.44,
+   "y": 32.2
+  },
+  {
+   "tipo": "Pino",
+   "x": 56.59,
+   "y": 29.27
+  },
+  {
+   "tipo": "Pino",
+   "x": 61.56,
+   "y": 22.2
+  },
+  {
+   "tipo": "Pino",
+   "x": 59.38,
+   "y": 26.32
+  },
+  {
+   "tipo": "Pino",
+   "x": 90.37,
+   "y": 26.35
+  },
+  {
+   "tipo": "Pino",
+   "x": 13.63,
+   "y": 67.22
+  },
+  {
+   "tipo": "Pino",
+   "x": 68.63,
+   "y": 61.26
+  },
+  {
+   "tipo": "Pino",
+   "x": 16.51,
+   "y": 54.16
+  },
+  {
+   "tipo": "Pino",
+   "x": 10.4,
+   "y": 68.27
+  },
+  {
+   "tipo": "Pino",
+   "x": 35.54,
+   "y": 6.18
+  },
+  {
+   "tipo": "Pino",
+   "x": 40.39,
+   "y": 19.32
+  },
+  {
+   "tipo": "Pino",
+   "x": 6.64,
+   "y": 57.27
+  },
+  {
+   "tipo": "Pino",
+   "x": 59.58,
+   "y": 4.32
+  },
+  {
+   "tipo": "Pino",
+   "x": 54.59,
+   "y": 24.24
+  },
+  {
+   "tipo": "Pino",
+   "x": 69.58,
+   "y": 24.29
+  },
+  {
+   "tipo": "Pino",
+   "x": 21.52,
+   "y": 50.27
+  },
+  {
+   "tipo": "Pino",
+   "x": 61.64,
+   "y": 24.26
+  },
+  {
+   "tipo": "Pino",
+   "x": 42.35,
+   "y": 22.34
+  },
+  {
+   "tipo": "Pino",
+   "x": 9.51,
+   "y": 32.24
+  },
+  {
+   "tipo": "Pino",
+   "x": 10.53,
+   "y": 60.31
+  },
+  {
+   "tipo": "Pino",
+   "x": 92.44,
+   "y": 18.29
+  },
+  {
+   "tipo": "Pino",
+   "x": 35.52,
+   "y": 19.24
+  },
+  {
+   "tipo": "Pino",
+   "x": 63.6,
+   "y": 37.34
+  },
+  {
+   "tipo": "Pino",
+   "x": 18.59,
+   "y": 64.31
+  },
+  {
+   "tipo": "Pino",
+   "x": 44.43,
+   "y": 25.16
+  },
+  {
+   "tipo": "Pino",
+   "x": 86.44,
+   "y": 65.23
+  },
+  {
+   "tipo": "Pino",
+   "x": 18.54,
+   "y": 56.31
+  },
+  {
+   "tipo": "Pino",
+   "x": 26.65,
+   "y": 32.31
+  },
+  {
+   "tipo": "Pino",
+   "x": 22.44,
+   "y": 48.24
+  },
+  {
+   "tipo": "Pino",
+   "x": 37.45,
+   "y": 30.28
+  },
+  {
+   "tipo": "Pino",
+   "x": 39.5,
+   "y": 14.16
+  },
+  {
+   "tipo": "Pino",
+   "x": 35.35,
+   "y": 27.27
+  },
+  {
+   "tipo": "Pino",
+   "x": 37.6,
+   "y": 22.19
+  },
+  {
+   "tipo": "Pino",
+   "x": 8.58,
+   "y": 54.3
+  },
+  {
+   "tipo": "Pino",
+   "x": 93.6,
+   "y": 39.23
+  },
+  {
+   "tipo": "Pino",
+   "x": 39.61,
+   "y": 17.29
+  },
+  {
+   "tipo": "Pino",
+   "x": 20.56,
+   "y": 66.19
+  },
+  {
+   "tipo": "Pino",
+   "x": 49.53,
+   "y": 52.26
+  },
+  {
+   "tipo": "Pino",
+   "x": 3.42,
+   "y": 50.33
+  },
+  {
+   "tipo": "Pino",
+   "x": 39.55,
+   "y": 63.29
+  },
+  {
+   "tipo": "Pino",
+   "x": 49.46,
+   "y": 14.29
+  },
+  {
+   "tipo": "Pino",
+   "x": 28.5,
+   "y": 32.22
+  },
+  {
+   "tipo": "Pino",
+   "x": 7.45,
+   "y": 38.24
+  },
+  {
+   "tipo": "Tocon",
+   "x": 39.42,
+   "y": 32.32
+  },
+  {
+   "tipo": "Tocon",
+   "x": 32.35,
+   "y": 48.34
+  },
+  {
+   "tipo": "Tocon",
+   "x": 29.44,
+   "y": 49.33
+  },
+  {
+   "tipo": "Tocon",
+   "x": 60.57,
+   "y": 68.23
+  },
+  {
+   "tipo": "Tocon",
+   "x": 64.35,
+   "y": 46.21
+  },
+  {
+   "tipo": "Tocon",
+   "x": 65.49,
+   "y": 25.26
+  },
+  {
+   "tipo": "Tocon",
+   "x": 76.61,
+   "y": 37.33
+  },
+  {
+   "tipo": "Tocon",
+   "x": 78.5,
+   "y": 32.22
+  },
+  {
+   "tipo": "Tocon",
+   "x": 21.62,
+   "y": 54.32
+  },
+  {
+   "tipo": "Tocon",
+   "x": 52.41,
+   "y": 32.17
+  },
+  {
+   "tipo": "Tocon",
+   "x": 89.48,
+   "y": 31.35
+  },
+  {
+   "tipo": "Tocon",
+   "x": 43.5,
+   "y": 20.25
+  }
+ ],
+ "fiesta": [
+  {
+   "dibujo": "hito_piedras",
+   "x": 12.5,
+   "y": 54.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 20.5,
+   "y": 58.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 26.5,
+   "y": 47.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 50.5,
+   "y": 21.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 82.5,
+   "y": 37.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 8.5,
+   "y": 58.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 82.5,
+   "y": 24.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 5.5,
+   "y": 64.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 87.5,
+   "y": 60.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 43.5,
+   "y": 9.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 16.5,
+   "y": 58.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 61.5,
+   "y": 44.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 70.5,
+   "y": 61.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 35.5,
+   "y": 45.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 63.5,
+   "y": 32.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  },
+  {
+   "dibujo": "hito_piedras",
+   "x": 51.5,
+   "y": 30.2,
+   "efecto": "",
+   "solido": true,
+   "encima": false
+  }
+ ]
+}

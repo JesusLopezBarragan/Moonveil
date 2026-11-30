@@ -6,8 +6,22 @@ public class Ranura
     public string nombre = "";
     public int cantidad = 0;
 
+    // NUEVO: si el hueco tiene una herramienta (movida desde la barra), está aquí.
+    // Las herramientas no se apilan: cantidad = 1.
+    public Herramienta herramienta = null;
+
     public bool EstaVacia()
     {
         return nombre == "";
+    }
+
+    // NUEVO: crea un hueco con una herramienta dentro
+    public static Ranura ConHerramienta(Herramienta herramienta)
+    {
+        Ranura ranura = new Ranura();
+        ranura.nombre = herramienta.nombre;
+        ranura.cantidad = 1;
+        ranura.herramienta = herramienta;
+        return ranura;
     }
 }

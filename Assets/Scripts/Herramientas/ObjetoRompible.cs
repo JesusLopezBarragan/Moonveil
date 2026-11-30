@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Algo del mapa que se puede romper con una herramienta (rocas, tocones, árboles, hierba...).
@@ -21,11 +22,60 @@ public class ObjetoRompible : MonoBehaviour
     private bool temblando = false;
     private bool roto = false;
 
+    // NUEVO (guardar partida): lo que ha cambiado en el mapa. La clave es la posición del objeto
+    // y el valor 1 = árbol cortado (tronco), 2 = roto del todo. Las salas (x > 150) no cuentan: la mina se rehace cada vez.
+    public static Dictionary<string, int> cambios = new Dictionary<string, int>();
+    public string Clave { get; private set; }
+
+    void Awake()
+    {
+        // Se calcula al principio porque al temblar el objeto se mueve un poco
+        Clave = Mathf.RoundToInt(transform.position.x * 10f) + "," + Mathf.RoundToInt(transform.position.y * 10f);
+    }
+
+    void Apuntar(int estado)
+    {
+        if (transform.position.x < 150f) cambios[Clave] = estado;
+    }
+
+    // NUEVO: al cargar partida se deja el objeto como estaba (sin dar objetos)
+    public void Restaurar(int estado)
+    {
+        if (estado == 1 && spriteTronco != null)
+        {
+            GetComponent<SpriteRenderer>().sprite = spriteTronco;
+            spriteTronco = null;
+            golpes = golpesTronco;
+        }
+        else if (estado == 2)
+        {
+            roto = true;
+            Destroy(gameObject);
+        }
+        Apuntar(estado);
+    }
+
+    private int suerte = 0; // NUEVO: % de dar el doble (lo pone la herramienta con la que se golpea)
+
     public void Golpear()
+    {
+        Golpear(null);
+    }
+
+    // NUEVO: con una herramienta mejorada se quitan más golpes de una vez y hay suerte de sacar el doble
+    public void Golpear(Herramienta herramienta)
     {
         if (roto) return;
 
-        golpes--;
+        int fuerza = 1;
+        suerte = 0;
+        if (herramienta != null)
+        {
+            fuerza = Mejoras.fuerza[herramienta.nivel];
+            suerte = Mejoras.suerte[herramienta.nivel];
+        }
+
+        golpes -= fuerza;
 
         // Todavía le quedan golpes: solo tiembla
         if (golpes > 0)
@@ -40,6 +90,7 @@ public class ObjetoRompible : MonoBehaviour
             GetComponent<SpriteRenderer>().sprite = spriteTronco;
             spriteTronco = null;      // ya no es un árbol: la próxima vez se rompe del todo
             golpes = golpesTronco;
+            Apuntar(1);
             DarObjeto();
             if (!temblando) StartCoroutine(Temblar());
             return;
@@ -47,6 +98,7 @@ public class ObjetoRompible : MonoBehaviour
 
         // FASE FINAL: se rompe y desaparece
         roto = true;
+        Apuntar(2);
         DarObjeto();
         StartCoroutine(Romper());
     }
@@ -55,8 +107,18 @@ public class ObjetoRompible : MonoBehaviour
     {
         if (objetoQueDa != "")
         {
+            int cantidad = cantidadQueDa;
+
+            // NUEVO: suerte de la herramienta. Random.Range(0, 100) da un número del 0 al 99:
+            // con suerte 20, sale menos de 20 una de cada cinco veces
+            if (Random.Range(0, 100) < suerte)
+            {
+                cantidad *= 2;
+                TextoFlotante.Crear("¡Suerte! x2", transform.position + new Vector3(0f, 1.6f, 0f));
+            }
+
             // Los objetos saltan al suelo y luego vuelan hacia el jugador (ObjetoRecogible los guarda en la mochila)
-            ObjetoRecogible.Soltar(objetoQueDa, cantidadQueDa, transform.position + new Vector3(0f, 0.5f, 0f));
+            ObjetoRecogible.Soltar(objetoQueDa, cantidad, transform.position + new Vector3(0f, 0.5f, 0f));
         }
     }
 
