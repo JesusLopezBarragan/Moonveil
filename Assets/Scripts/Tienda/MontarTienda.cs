@@ -38,6 +38,7 @@ public static class MontarTienda
         puerta.entrar = true;
         puerta.destino = esquinaSala + new Vector3(7.5f, 1.8f, 0f);  // aparece dentro, junto a la salida
         puerta.textoAviso = "E: entrar en la tienda";
+        puerta.musicaAlEntrar = MusicaAmbiente.MUSICA_TIENDA;
     }
 
     static void CrearDentro()

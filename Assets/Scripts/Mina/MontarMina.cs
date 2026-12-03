@@ -31,6 +31,7 @@ public static class MontarMina
         puerta.entrar = true;
         puerta.destino = esquina + new Vector3(7.5f, 6f, 0f);  // al pie de la escalera de dentro
         puerta.textoAviso = "E: entrar en la mina";
+        puerta.musicaAlEntrar = MusicaAmbiente.MUSICA_CUEVA;
 
         // ---------- DENTRO ----------
         GameObject sala = MontarTienda.CrearSprite("MinaDentro", "Mina/mina_interior", centroSala);

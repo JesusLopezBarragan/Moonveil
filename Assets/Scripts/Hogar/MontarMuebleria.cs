@@ -36,6 +36,7 @@ public static class MontarMuebleria
         puerta.entrar = true;
         puerta.destino = esquina + new Vector3(7.5f, 1.8f, 0f);
         puerta.textoAviso = "E: entrar en la mueblería";
+        puerta.musicaAlEntrar = MusicaAmbiente.MUSICA_TIENDA;
 
         // ---------- DENTRO ----------
         GameObject sala = MontarTienda.CrearSprite("MuebleriaDentro", "Hogar/muebleria_interior", centroSala);

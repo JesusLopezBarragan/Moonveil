@@ -9,6 +9,7 @@ public class Puerta : MonoBehaviour
     public Vector3 destino;           // dónde aparece el jugador al cruzar
     public bool entrar = true;        // true = entra en la tienda, false = sale
     public string textoAviso = "E: entrar";
+    public string musicaAlEntrar;
 
     // static: las dos puertas comparten este dato (el color de fondo de fuera)
     private static Color colorFondo;
@@ -83,6 +84,15 @@ public class Puerta : MonoBehaviour
         // Ponemos la cámara encima del jugador de golpe (si no, se iría deslizando por todo el mapa).
         // Después CameraFollow la sigue moviendo como siempre.
         camara.transform.position = new Vector3(destino.x, destino.y, -10f);
+
+        if (entrar && !string.IsNullOrEmpty(musicaAlEntrar))
+        {
+            MusicaAmbiente.Reproducir(musicaAlEntrar);
+        }
+        else if (!entrar)
+        {
+            MusicaAmbiente.ReproducirMapa();
+        }
     }
 
     void OnTriggerEnter2D(Collider2D otro)

@@ -26,6 +26,7 @@ public static class MontarHerreria
         puerta.entrar = true;
         puerta.destino = esquina + new Vector3(7.5f, 1.8f, 0f);
         puerta.textoAviso = "E: entrar en la herrería";
+        puerta.musicaAlEntrar = MusicaAmbiente.MUSICA_TIENDA;
 
         // ---------- DENTRO ----------
         GameObject sala = MontarTienda.CrearSprite("HerreriaDentro", "Herreria/herreria_interior", centroSala);
