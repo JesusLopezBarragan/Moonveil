@@ -20,7 +20,8 @@ public static class Mejoras
     public static readonly int[] cantidad2 = { 0, 10, 5, 5, 10 };
     public static readonly int[] monedas = { 0, 50, 150, 300, 600 };
 
-    // Las semillas y la caña de pescar no se mejoran (solo hay dibujos mejorados de azada, regadera, pico y hacha)
+    // Las semillas y la caña de pescar no se mejoran (hay dibujos mejorados de azada, regadera, pico, hacha y espada).
+    // En la espada, la fuerza es el daño (x2) y la suerte es la probabilidad de un golpe crítico.
     public static bool SePuedeMejorar(Herramienta herramienta)
     {
         return herramienta.tipo != TipoHerramienta.Semillas && herramienta.tipo != TipoHerramienta.Cana;
