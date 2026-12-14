@@ -2,7 +2,7 @@
 
 Videojuego de granja en 2D hecho en **Unity** por el equipo **Yellow Stone**, inspirado en *Stardew Valley*: cultivar, picar en la mina, pescar, decorar tu casa y vivir el día a día de un pueblo tranquilo.
 
-**Integrantes:** Jesús López Barragán, Eduardo Orjuela Catala, Jesús Buiza y Jaime Sánchez.
+**Integrantes:** Jesús López Barragán, Eduardo Orjuela Catala, Jesús Buiza.
 
 ---
 
