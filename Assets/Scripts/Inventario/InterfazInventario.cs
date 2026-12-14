@@ -83,6 +83,13 @@ public class InterfazInventario : MonoBehaviour
                 iconos[i].sprite = ranura.herramienta.icono;
                 cantidades[i].text = "";
             }
+            else if (ranura.mueble != "")
+            {
+                // NUEVO: muebles comprados o fabricados (su dibujo está en Hogar/muebles)
+                iconos[i].enabled = true;
+                iconos[i].sprite = Resources.Load<Sprite>("Hogar/muebles/" + ranura.mueble);
+                cantidades[i].text = ranura.cantidad.ToString();
+            }
             else
             {
                 iconos[i].enabled = true;
@@ -95,6 +102,7 @@ public class InterfazInventario : MonoBehaviour
             {
                 fondos[i].sprite = spriteRanuraEncima;
                 if (ranura.herramienta != null) nombreEncima = Mejoras.Nombre(ranura.herramienta);
+                else if (ranura.mueble != "") nombreEncima = ranura.nombre + "  x" + ranura.cantidad + "  (clic derecho: colocar)";
                 else if (!ranura.EstaVacia()) nombreEncima = ranura.nombre + "  x" + ranura.cantidad;
             }
             else
@@ -116,6 +124,20 @@ public class InterfazInventario : MonoBehaviour
 
         // 5. NUEVO: coger y dejar con el clic izquierdo
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) Clic(huecoBarra, HuecoMochilaEncima());
+
+        // NUEVO: clic derecho en un mueble: se cierra la mochila para colocarlo donde quieras (ColocarMueble)
+        if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            int hueco = HuecoMochilaEncima();
+            if (hueco != -1 && inventario.ranuras[hueco].mueble != "")
+            {
+                abierto = false;
+                ventana.SetActive(false);
+                Soltar();
+                ColocarMueble.Empezar(hueco);
+                return;
+            }
+        }
 
         // El dibujo de lo cogido sigue al ratón (en un Canvas "Overlay" la posición es la de la pantalla)
         enMano.enabled = cogidoBarra != -1 || cogidoMochila != -1;
@@ -320,7 +342,7 @@ public class InterfazInventario : MonoBehaviour
         }
 
         // NUEVO: explicación debajo de la mochila y el dibujo que sigue al ratón
-        Text ayuda = AyudaUI.CrearTexto("Ayuda", ventana.transform, "Clic: coger y dejar.  Las herramientas se pueden mover entre la barra y la mochila.", 16, colorCrema);
+        Text ayuda = AyudaUI.CrearTexto("Ayuda", ventana.transform, "Clic: coger y dejar (también entre la barra y la mochila).   Clic derecho en un mueble: colocarlo.", 16, colorCrema);
         ayuda.alignment = TextAnchor.MiddleCenter;
         ayuda.gameObject.AddComponent<Outline>().effectColor = colorMarron;
         AyudaUI.Colocar(ayuda.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 40f - alto / 2f - 20f), new Vector2(760f, 24f));

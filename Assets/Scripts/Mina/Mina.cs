@@ -6,8 +6,11 @@ using UnityEngine.UI;
 // La mina por dentro. Cada nivel tiene rocas colocadas al azar que se rompen con el pico.
 // Una de las rocas esconde la escalera para bajar al siguiente nivel.
 // Cuanto más abajo, más rocas y mejores minerales (cobre, hierro y oro).
+// NUEVO: en cada nivel hay monstruos, más y más duros cuanto más abajo (ver Monstruo).
 public class Mina : MonoBehaviour
 {
+    public static Mina instancia; // NUEVO: Vida la usa para volver al nivel 1 al desmayarse
+
     public Vector3 centroSala;        // centro de la sala de la mina
     public SpriteRenderer suelo;      // el dibujo de la sala (lo oscurecemos en cada nivel)
     public int nivel = 1;
@@ -16,6 +19,7 @@ public class Mina : MonoBehaviour
     private Transform jugador;
 
     private List<GameObject> rocas = new List<GameObject>();
+    private List<Monstruo> monstruos = new List<Monstruo>(); // NUEVO
     private GameObject rocaConEscalera;  // la roca que tapa la escalera
     private GameObject escalera;         // el agujero para bajar
 
@@ -25,6 +29,7 @@ public class Mina : MonoBehaviour
 
     void Start()
     {
+        instancia = this;
         esquina = centroSala + new Vector3(-7.5f, -5f, 0f);
         jugador = GameObject.FindWithTag("Player").transform;
 
@@ -72,6 +77,11 @@ public class Mina : MonoBehaviour
             if (roca != null) Destroy(roca);
         }
         rocas.Clear();
+        foreach (Monstruo monstruo in monstruos)
+        {
+            if (monstruo != null) Destroy(monstruo.gameObject);
+        }
+        monstruos.Clear();
         escalera.SetActive(false);
 
         // 2. Ponemos rocas nuevas en casillas al azar (más rocas cuanto más hondo, como mucho 30)
@@ -94,6 +104,9 @@ public class Mina : MonoBehaviour
             rocas.Add(CrearRoca(casilla, ElegirMineral()));
         }
 
+        // NUEVO: los monstruos, en casillas libres y lejos de donde aparece el jugador
+        CrearMonstruos(ocupadas);
+
         // 3. Una de las rocas esconde la escalera
         rocaConEscalera = rocas[Random.Range(0, rocas.Count)];
         escalera.transform.position = rocaConEscalera.transform.position;
@@ -101,6 +114,52 @@ public class Mina : MonoBehaviour
         // 4. Cuanto más hondo, más oscuro el suelo
         suelo.color = Color.Lerp(Color.white, new Color(0.45f, 0.45f, 0.55f), (nivel - 1) / 10f);
         textoNivel.text = "Mina - Nivel " + nivel;
+    }
+
+    // NUEVO: al desmayarse se vuelve a empezar desde el nivel 1
+    public void Reiniciar()
+    {
+        nivel = 1;
+        GenerarNivel();
+    }
+
+    // NUEVO: cuántos monstruos hay y de qué tipo depende del nivel
+    //   nivel 1-2: babosas verdes        nivel 3-4: verdes y azules (y murciélagos desde el 4)
+    //   nivel 5-7: azules, rojas y murciélagos      nivel 8 o más: sobre todo rojas y murciélagos
+    void CrearMonstruos(List<Vector2Int> ocupadas)
+    {
+        int cantidad = Mathf.Min(1 + nivel / 2, 6);
+        Vector2Int salida = new Vector2Int(7, 6); // donde aparece el jugador
+        int intentos = 0;
+
+        while (monstruos.Count < cantidad && intentos < 200)
+        {
+            intentos++;
+            Vector2Int casilla = new Vector2Int(Random.Range(1, 14), Random.Range(1, 7));
+            if (ocupadas.Contains(casilla) || Vector2Int.Distance(casilla, salida) < 4f) continue;
+
+            ocupadas.Add(casilla);
+            Vector3 posicion = esquina + new Vector3(casilla.x + 0.5f, casilla.y + 0.2f, 0f);
+            monstruos.Add(Monstruo.Crear(ElegirMonstruo(), posicion, nivel, centroSala));
+        }
+    }
+
+    string ElegirMonstruo()
+    {
+        int azar = Random.Range(0, 100);
+        if (nivel <= 2) return "babosa_verde";
+        if (nivel <= 4)
+        {
+            if (nivel == 4 && azar < 25) return "murcielago";
+            return azar < 60 ? "babosa_verde" : "babosa_azul";
+        }
+        if (nivel <= 7)
+        {
+            if (azar < 30) return "murcielago";
+            return azar < 70 ? "babosa_azul" : "babosa_roja";
+        }
+        if (azar < 35) return "murcielago";
+        return azar < 85 ? "babosa_roja" : "babosa_azul";
     }
 
     // Elige qué tiene dentro una roca. Los minerales buenos solo salen en niveles hondos.

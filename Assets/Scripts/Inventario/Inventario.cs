@@ -54,7 +54,7 @@ public class Inventario : MonoBehaviour
         for (int i = 0; i < ranuras.Length; i++)
         {
             // (los huecos con herramienta no se apilan)
-            if (ranuras[i].herramienta == null && ranuras[i].nombre == nombre && ranuras[i].cantidad < maximoPorRanura) return i;
+            if (ranuras[i].herramienta == null && ranuras[i].mueble == "" && ranuras[i].nombre == nombre && ranuras[i].cantidad < maximoPorRanura) return i;
         }
         for (int i = 0; i < ranuras.Length; i++)
         {
@@ -90,6 +90,46 @@ public class Inventario : MonoBehaviour
             if (ranuras[i].cantidad == 0) ranuras[i] = new Ranura(); // el hueco se queda vacío
         }
         return true;
+    }
+
+    // ---------------- NUEVO: muebles en la mochila ----------------
+
+    // Hueco donde cabe un mueble más: uno con el mismo mueble que no esté lleno, o uno vacío (-1 = no cabe)
+    int BuscarRanuraMueble(Mueble mueble)
+    {
+        for (int i = 0; i < ranuras.Length; i++)
+        {
+            if (ranuras[i].mueble == mueble.dibujo && ranuras[i].cantidad < maximoPorRanura) return i;
+        }
+        for (int i = 0; i < ranuras.Length; i++)
+        {
+            if (ranuras[i].EstaVacia()) return i;
+        }
+        return -1;
+    }
+
+    public bool CabeMueble(Mueble mueble)
+    {
+        return BuscarRanuraMueble(mueble) != -1;
+    }
+
+    // Mete un mueble en la mochila. Devuelve false si no cabe.
+    public bool GuardarMueble(Mueble mueble)
+    {
+        int i = BuscarRanuraMueble(mueble);
+        if (i == -1) return false;
+
+        ranuras[i].nombre = mueble.nombre;
+        ranuras[i].mueble = mueble.dibujo;
+        ranuras[i].cantidad++;
+        return true;
+    }
+
+    // Quita uno de lo que haya en un hueco concreto (al colocar un mueble)
+    public void QuitarUnoDe(int i)
+    {
+        ranuras[i].cantidad--;
+        if (ranuras[i].cantidad <= 0) ranuras[i] = new Ranura(); // el hueco se queda vacío
     }
 
     // NUEVO (tienda): saca de la mochila todos los objetos de un tipo y devuelve cuántos había

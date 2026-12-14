@@ -81,6 +81,7 @@ public static class Partida
             RanuraGuardada r = new RanuraGuardada();
             r.nombre = ranura.nombre;
             r.cantidad = ranura.cantidad;
+            r.mueble = ranura.mueble;
             if (ranura.herramienta != null) r.herramienta = new HerramientaGuardada(ranura.herramienta);
             datos.mochila.Add(r);
         }
@@ -103,8 +104,14 @@ public static class Partida
             datos.estadosRompibles.Add(cambio.Value);
         }
 
-        // 8. Los muebles de casa, en el orden en que se pusieron
-        datos.muebles.AddRange(CasaJugador.colocados);
+        // 8. Los muebles que ha puesto el jugador, con su posición
+        foreach (MuebleColocado mueble in MuebleColocado.todos)
+        {
+            datos.mueblesColocados.Add(new MuebleGuardado { dibujo = mueble.dibujo, posicion = mueble.transform.position });
+        }
+
+        // 9. La vida
+        if (Vida.instancia != null) datos.vida = Vida.instancia.actual;
 
         try
         {
@@ -179,7 +186,7 @@ public static class Partida
             RanuraGuardada r = datos.mochila[i];
             Herramienta herramienta = r.herramienta != null ? r.herramienta.Crear() : null;
             if (herramienta != null) ranuras[i] = Ranura.ConHerramienta(herramienta);
-            else ranuras[i] = new Ranura { nombre = r.nombre, cantidad = r.cantidad };
+            else ranuras[i] = new Ranura { nombre = r.nombre, cantidad = r.cantidad, mueble = r.mueble ?? "" };
         }
 
         // 4. El huerto
@@ -199,11 +206,22 @@ public static class Partida
             if (estados.ContainsKey(rompible.Clave)) rompible.Restaurar(estados[rompible.Clave]);
         }
 
-        // 6. Los muebles de casa
+        // 6. Los muebles puestos por el jugador, cada uno en su sitio
+        foreach (MuebleGuardado mueble in datos.mueblesColocados)
+        {
+            MuebleColocado.Crear(mueble.dibujo, mueble.posicion);
+        }
+        // (partidas guardadas antes de poder colocar muebles: se ponen en los huecos de casa como antes)
         foreach (string dibujo in datos.muebles)
         {
             Mueble mueble = Catalogo.Buscar(dibujo);
             if (mueble != null && CasaJugador.HayHueco(mueble)) CasaJugador.Colocar(mueble);
+        }
+
+        // La vida
+        if (Vida.instancia != null)
+        {
+            Vida.instancia.actual = Mathf.Clamp(datos.vida, 1, Vida.instancia.maxima);
         }
 
         // 7. La hora
@@ -266,7 +284,16 @@ public class DatosPartida
     public List<CultivoGuardado> cultivos = new List<CultivoGuardado>();
     public List<string> rompibles = new List<string>();      // JsonUtility no guarda diccionarios:
     public List<int> estadosRompibles = new List<int>();     // se guardan dos listas paralelas
-    public List<string> muebles = new List<string>();
+    public List<string> muebles = new List<string>();                         // partidas antiguas
+    public List<MuebleGuardado> mueblesColocados = new List<MuebleGuardado>(); // NUEVO
+    public int vida = 5;                                                       // NUEVO
+}
+
+[System.Serializable]
+public class MuebleGuardado
+{
+    public string dibujo;
+    public Vector3 posicion;
 }
 
 [System.Serializable]
@@ -291,6 +318,7 @@ public class HerramientaGuardada
         if (nombre == "") return null;
         string icono = nombre.ToLower();
         if (tipo == TipoHerramienta.Semillas) icono = "semillas";
+        else if (tipo == TipoHerramienta.Espada) icono = "espada";
         else if (tipo == TipoHerramienta.Cana) icono = "cana";
         if (nivel > 0) icono += "_" + nivel;
         Herramienta herramienta = new Herramienta(nombre, tipo, Resources.Load<Sprite>("Herramientas/" + icono));
@@ -304,6 +332,7 @@ public class RanuraGuardada
 {
     public string nombre = "";
     public int cantidad;
+    public string mueble = "";   // NUEVO: "" si no es un mueble
     public HerramientaGuardada herramienta;
 }
 
