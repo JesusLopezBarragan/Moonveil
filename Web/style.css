@@ -518,6 +518,97 @@ button {
     color: var(--blue-bright);
 }
 
+/* Videos page */
+.videos-hero {
+    position: relative;
+    display: grid;
+    min-height: 330px;
+    overflow: hidden;
+    place-items: center;
+    padding: 112px 24px 48px;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(59, 81, 161, .28), transparent 60%),
+        linear-gradient(180deg, #0d142b, var(--night));
+}
+
+.videos-heading {
+    width: min(760px, 100%);
+    text-align: center;
+}
+
+.videos-heading h1 {
+    margin: 0 0 12px;
+    color: #f4f5ff;
+    font-family: var(--serif);
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.videos-heading > p:last-child {
+    margin: 0;
+    color: var(--muted);
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    padding-top: 24px;
+    padding-bottom: 96px;
+}
+
+.video-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: linear-gradient(145deg, rgba(23, 35, 67, .92), rgba(13, 20, 42, .94));
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .22);
+}
+
+.video-frame {
+    aspect-ratio: 16 / 9;
+    background: #050812;
+}
+
+.video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-caption {
+    padding: 22px 24px 25px;
+}
+
+.video-caption .eyebrow {
+    margin: 0 0 8px;
+}
+
+.video-caption h2 {
+    margin: 0 0 14px;
+    color: #f0f2ff;
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.5vw, 29px);
+    font-weight: 400;
+}
+
+.video-caption > a {
+    color: var(--blue-bright);
+    font-size: 12px;
+    transition: color .2s ease;
+}
+
+.video-caption > a:hover {
+    color: white;
+}
+
+.video-caption > a:focus-visible {
+    outline: 2px solid var(--blue-bright);
+    outline-offset: 4px;
+}
+
 .about-story {
     display: grid;
     min-height: 610px;
@@ -1272,6 +1363,13 @@ button {
 
     .section-wrap {
         width: min(100% - 38px, 540px);
+    }
+
+    .videos-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-top: 8px;
+        padding-bottom: 64px;
     }
 
     .site-footer {
